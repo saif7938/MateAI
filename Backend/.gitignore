@@ -1,0 +1,4 @@
+logs/
+coverage/
+reports/tmp/
+ai-models/*/onnx/

@@ -1,4 +1,5 @@
 const Subject = require('../models/Subject.model');
+const NoteChunk = require('../models/NoteChunk.model');
 const Note    = require('../models/Note.model');
 const ChatSession = require('../models/ChatSession.model');
 const FlashcardDeck = require('../models/Flashcard.model');
@@ -139,6 +140,7 @@ const deleteSubject = async (req, res, next) => {
 
     await Promise.all([
       Note.deleteMany({ subjectId: subject._id }),
+      NoteChunk.deleteMany({ subjectId: subject._id }),
       ChatSession.deleteMany({ subjectId: subject._id }),
       FlashcardDeck.deleteMany({ subjectId: subject._id }),
       Quiz.deleteMany({ subjectId: subject._id }),

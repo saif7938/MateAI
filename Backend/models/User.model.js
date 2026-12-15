@@ -14,6 +14,9 @@ const userSchema = new mongoose.Schema({
 
   refreshTokens: [{ type: String }],
 
+  // Assignment 3: student's own switch between Smart and Keyword-only search
+  semanticSearchEnabled: { type: Boolean, default: true },
+
   stats: {
     subjectsCount: { type: Number, default: 0 },
     notesCount: { type: Number, default: 0 },

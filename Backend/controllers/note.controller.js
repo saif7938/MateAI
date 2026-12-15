@@ -3,6 +3,8 @@ const Subject = require('../models/Subject.model');
 const User    = require('../models/User.model');
 const { AppError } = require('../middleware/errorHandler');
 const { extractNoteText } = require('../services/noteExtraction.service');
+const { getSearchDeps } = require('../services/search');
+const NoteChunk = require('../models/NoteChunk.model');
 const path = require('path');
 const fs = require('fs');
 
@@ -128,6 +130,19 @@ const uploadNote = async (req, res, next) => {
 
     await note.save();
 
+    // Assignment 3: chunk + embed the note for search, outside the request (R4)
+    setImmediate(() => {
+      getSearchDeps()
+        .chunkIndexer.indexNote({
+          id: String(note._id),
+          userId: String(note.userId),
+          subjectId: String(note.subjectId),
+          title: note.title,
+          extractedText: note.extractedText
+        })
+        .catch(() => {});
+    });
+
     res.status(201).json({
       id:        note._id,
       title:     note.title,
@@ -213,6 +228,7 @@ const deleteNote = async (req, res, next) => {
   try {
     const fileUrl = req.resource.fileUrl || '';
     await req.resource.deleteOne();
+    await NoteChunk.deleteMany({ noteId: req.resource._id }); // Assignment 3: remove its search chunks
 
     if (fileUrl.startsWith('/uploads/notes/')) {
       const localPath = path.join(__dirname, '..', fileUrl.replace(/^\/+/, ''));

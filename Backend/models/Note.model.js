@@ -15,7 +15,11 @@ const noteSchema = new mongoose.Schema({
     fileSize: { type: Number, default: 0 },
     status: { type: String, enum: ['processing', 'ready', 'failed'], default: 'processing' },
     extractedText: { type: String, default: null },
-    extractionError: { type: String, default: null }
+    extractionError: { type: String, default: null },
+    // Assignment 3: AI search indexing state (Assignment 2, Section 3.1)
+    indexStatus: { type: String, enum: ['pending', 'indexed', 'failed'], default: 'pending' },
+    chunkCount: { type: Number, default: 0 },
+    indexedAt: { type: Date, default: null }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Note', noteSchema);

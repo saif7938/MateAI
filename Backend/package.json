@@ -6,13 +6,22 @@
   "scripts": {
     "dev": "node node_modules/nodemon/bin/nodemon.js index.js",
     "start": "node index.js",
-    "check": "node scripts/check-syntax.js"
+    "check": "node scripts/check-syntax.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:ai": "jest --runInBand --testPathPatterns tests/ai --testPathIgnorePatterns /node_modules/",
+    "lint": "eslint .",
+    "format:check": "prettier --check \"services/search/**/*.js\" \"services/embeddings/**/*.js\" \"data/**/*.js\" \"config/search.config.js\" \"controllers/search.controller.js\" \"tests/**/*.js\" \"scripts/eval/**/*.js\"",
+    "demo": "node scripts/demo-search.js",
+    "eval": "node scripts/eval/evaluate-search.js",
+    "fetch-model": "node scripts/fetch-model.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@huggingface/transformers": "3.8.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -24,5 +33,37 @@
     "morgan": "^1.10.1",
     "multer": "^2.1.1",
     "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "jest": "30.5.2",
+    "prettier": "3.10.3",
+    "supertest": "7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/tests/ai/"
+    ],
+    "collectCoverageFrom": [
+      "services/search/**/*.js",
+      "services/embeddings/**/*.js",
+      "controllers/search.controller.js",
+      "data/searchRepository.memory.js",
+      "config/search.config.js",
+      "!services/search/legacySearch.js",
+      "!services/embeddings/localMiniLMAdapter.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "json-summary",
+      "lcov"
+    ]
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
