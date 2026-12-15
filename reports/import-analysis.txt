@@ -1,0 +1,29 @@
+module                                           fan-out(internal/pkg)  fan-in  models/vendor imported
+config/search.config.js                           0/1                     1   
+controllers/search.controller.js                  5/0                     1   SearchFeedback.model.js
+data/searchRepository.memory.js                   0/0                     0   
+data/searchRepository.mongo.js                    5/0                     1   Note.model.js, NoteChunk.model.js, SearchLog.model.js, SearchFeedback.model.js, User.model.js
+services/embeddings/embeddingProvider.js          1/0                     5   
+services/embeddings/geminiEmbeddingAdapter.js     2/0                     1   
+services/embeddings/localMiniLMAdapter.js         1/1                     1   transformers
+services/embeddings/mockEmbeddingAdapter.js       3/1                     1   
+services/embeddings/providerFactory.js            4/0                     1   
+services/embeddings/providerGuard.js              1/0                     3   
+services/search/bm25.js                           1/0                     1   
+services/search/chunkIndexer.js                   3/0                     1   
+services/search/chunker.js                        0/0                     1   
+services/search/confidencePolicy.js               0/0                     1   
+services/search/index.js                          9/1                     2   
+services/search/inputValidator.js                 1/0                     2   
+services/search/legacySearch.js                   5/0                     1   Subject.model.js, Note.model.js, Quiz.model.js, Flashcard.model.js, Summary.model.js
+services/search/lexicalRetriever.js               1/0                     1   
+services/search/rankFusion.js                     0/0                     1   
+services/search/resultValidator.js                1/0                     1   
+services/search/searchLogger.js                   0/2                     1   
+services/search/searchService.js                  7/1                     1   
+services/search/semanticRetriever.js              0/0                     1   
+services/search/textUtils.js                      0/1                     4   
+
+ORIGINAL controllers/search.controller.js imports: ['../models/Subject.model', '../models/Note.model', '../models/Quiz.model', '../models/Flashcard.model', '../models/Summary.model', '../middleware/errorHandler']
+Modules that import a vendor AI SDK: ['services/embeddings/localMiniLMAdapter.js']
+Modules that import mongoose models in the search path: ['controllers/search.controller.js', 'data/searchRepository.mongo.js', 'services/search/legacySearch.js']
