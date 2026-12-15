@@ -51,7 +51,11 @@ class ChunkIndexer {
     }
     try {
       const outgoing = this.provider.host === 'local' ? texts : texts.map((text) => maskSensitive(text).text);
-      const result = validateEmbeddingResult(await this.provider.embed(outgoing), texts.length, this.provider.dimensions);
+      const result = validateEmbeddingResult(
+        await this.provider.embed(outgoing),
+        texts.length,
+        this.provider.dimensions
+      );
       chunks.forEach((chunk, i) => {
         chunk.embedding = result.vectors[i];
         chunk.modelVersion = result.modelVersion;

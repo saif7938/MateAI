@@ -11,7 +11,8 @@ const { buildTestDeps } = require('../helpers/buildTestDeps');
 const { MockEmbeddingAdapter } = require('../../services/embeddings/mockEmbeddingAdapter');
 const { USER_A, USER_B } = require('../fixtures/demoNotes');
 
-const token = (userId) => `Bearer ${jwt.sign({ userId, email: 'test@example.com' }, process.env.JWT_ACCESS_SECRET, { expiresIn: '5m' })}`;
+const token = (userId) =>
+  `Bearer ${jwt.sign({ userId, email: 'test@example.com' }, process.env.JWT_ACCESS_SECRET, { expiresIn: '5m' })}`;
 
 describe('API – /search', () => {
   let deps;
@@ -21,10 +22,16 @@ describe('API – /search', () => {
   });
 
   test('TC-15 (API) complete operation: input -> validation -> rules -> AI -> storage -> labelled result', async () => {
-    const res = await request(app).get('/api/v1/search').query({ q: 'deadlock', type: 'notes' }).set('Authorization', token(USER_A));
+    const res = await request(app)
+      .get('/api/v1/search')
+      .query({ q: 'deadlock', type: 'notes' })
+      .set('Authorization', token(USER_A));
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ engine: 'hybrid', semanticUsed: true, degraded: false });
-    expect(res.body.results.notes[0]).toMatchObject({ title: 'Deadlocks – Lecture 7', subjectName: 'Operating Systems' });
+    expect(res.body.results.notes[0]).toMatchObject({
+      title: 'Deadlocks – Lecture 7',
+      subjectName: 'Operating Systems'
+    });
     expect(['Keyword match', 'Meaning match', 'Keyword + meaning']).toContain(res.body.results.notes[0].matchLabel);
     expect(res.body.searchId).toBe(deps.repository.searchLogs.at(-1).requestId);
   });
@@ -43,16 +50,21 @@ describe('API – /search', () => {
   });
 
   test('TC-18 human review decision is saved as feedback (accept one, correct another)', async () => {
-    const search = await request(app).get('/search').query({ q: 'deadlock', type: 'notes' }).set('Authorization', token(USER_A));
+    const search = await request(app)
+      .get('/search')
+      .query({ q: 'deadlock', type: 'notes' })
+      .set('Authorization', token(USER_A));
     const [first, second] = search.body.results.notes;
     const accept = await request(app)
       .post('/search/feedback')
       .set('Authorization', token(USER_A))
       .send({ searchId: search.body.searchId, noteId: first.id, verdict: 'helpful' });
-    const correct = await request(app)
-      .post('/search/feedback')
-      .set('Authorization', token(USER_A))
-      .send({ searchId: search.body.searchId, noteId: second.id, verdict: 'better_note_exists', comment: 'Lecture 7 is <b>better</b>' });
+    const correct = await request(app).post('/search/feedback').set('Authorization', token(USER_A)).send({
+      searchId: search.body.searchId,
+      noteId: second.id,
+      verdict: 'better_note_exists',
+      comment: 'Lecture 7 is <b>better</b>'
+    });
     expect(accept.status).toBe(201);
     expect(correct.status).toBe(201);
     expect(deps.repository.feedback.map((f) => [f.verdict, f.userId])).toEqual([
@@ -63,7 +75,7 @@ describe('API – /search', () => {
     expect(deps.repository.feedback[1].createdAt).toBeTruthy();
   });
 
-  test('feedback for another user\'s search or an unknown verdict is refused', async () => {
+  test("feedback for another user's search or an unknown verdict is refused", async () => {
     const search = await request(app).get('/search').query({ q: 'deadlock' }).set('Authorization', token(USER_A));
     const other = await request(app)
       .post('/search/feedback')
@@ -86,7 +98,10 @@ describe('API – /search', () => {
   });
 
   test('TC-36 (API) fallback state carries a clear notice and results still arrive', async () => {
-    deps = await buildTestDeps({ provider: new MockEmbeddingAdapter({ behaviour: 'error' }), indexWith: new MockEmbeddingAdapter() });
+    deps = await buildTestDeps({
+      provider: new MockEmbeddingAdapter({ behaviour: 'error' }),
+      indexWith: new MockEmbeddingAdapter()
+    });
     setSearchDeps(deps);
     const res = await request(app).get('/search').query({ q: 'deadlock' }).set('Authorization', token(USER_A));
     expect(res.status).toBe(200);

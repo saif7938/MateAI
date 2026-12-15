@@ -21,7 +21,12 @@ const stubLegacy = () => ({
   searchFlashcards: async () => []
 });
 
-const buildTestDeps = async ({ env = {}, provider = new MockEmbeddingAdapter(), indexWith = undefined, seed = true } = {}) => {
+const buildTestDeps = async ({
+  env = {},
+  provider = new MockEmbeddingAdapter(),
+  indexWith = undefined,
+  seed = true
+} = {}) => {
   const config = readSearchConfig({ EMBEDDING_PROVIDER: 'mock', SEARCH_SEMANTIC_ENABLED: 'true', ...env });
   const repository = new InMemorySearchRepository();
   const sink = [];

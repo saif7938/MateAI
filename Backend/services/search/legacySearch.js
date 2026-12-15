@@ -16,11 +16,15 @@ const escapeRegex = (value) => String(value || '').replace(/[.*+?^${}()|[\]\\]/g
 
 const includesQuery = (value, query) => {
   if (!query) return true;
-  return String(value || '').toLowerCase().includes(query.toLowerCase());
+  return String(value || '')
+    .toLowerCase()
+    .includes(query.toLowerCase());
 };
 
 const makeExcerpt = (value, query, maxLength = 180) => {
-  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  const text = String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!text) return '';
   if (!query) return text.slice(0, maxLength);
 
@@ -69,14 +73,11 @@ const searchNotes = async ({ userId, subjectId, regex, query }) => {
   const filter = {
     userId,
     ...(subjectId ? { subjectId } : {}),
-    ...(query ? {
-      $or: [
-        { title: regex },
-        { originalName: regex },
-        { fileType: regex },
-        { extractedText: regex }
-      ]
-    } : {})
+    ...(query
+      ? {
+          $or: [{ title: regex }, { originalName: regex }, { fileType: regex }, { extractedText: regex }]
+        }
+      : {})
   };
 
   const notes = await Note.find(filter)
@@ -105,16 +106,18 @@ const searchSummaries = async ({ userId, subjectId, regex, query }) => {
   const filter = {
     userId,
     ...(subjectId ? { subjectId } : {}),
-    ...(query ? {
-      $or: [
-        { title: regex },
-        { overview: regex },
-        { keyPoints: regex },
-        { revisionQuestions: regex },
-        { 'importantTerms.term': regex },
-        { 'importantTerms.definition': regex }
-      ]
-    } : {})
+    ...(query
+      ? {
+          $or: [
+            { title: regex },
+            { overview: regex },
+            { keyPoints: regex },
+            { revisionQuestions: regex },
+            { 'importantTerms.term': regex },
+            { 'importantTerms.definition': regex }
+          ]
+        }
+      : {})
   };
 
   const summaries = await Summary.find(filter)
@@ -131,11 +134,10 @@ const searchSummaries = async ({ userId, subjectId, regex, query }) => {
     subjectName: summary.subjectId?.name || 'Subject',
     noteId: summary.noteId?._id || summary.noteId,
     noteTitle: summary.noteId?.title || '',
-    excerpt: makeExcerpt([
-      summary.overview,
-      ...(summary.keyPoints || []),
-      ...(summary.revisionQuestions || [])
-    ].join(' '), query),
+    excerpt: makeExcerpt(
+      [summary.overview, ...(summary.keyPoints || []), ...(summary.revisionQuestions || [])].join(' '),
+      query
+    ),
     path: '/summaries',
     createdAt: summary.createdAt,
     updatedAt: summary.updatedAt
@@ -146,13 +148,11 @@ const searchQuizzes = async ({ userId, subjectId, regex, query }) => {
   const filter = {
     userId,
     ...(subjectId ? { subjectId } : {}),
-    ...(query ? {
-      $or: [
-        { title: regex },
-        { 'questions.question': regex },
-        { 'questions.explanation': regex }
-      ]
-    } : {})
+    ...(query
+      ? {
+          $or: [{ title: regex }, { 'questions.question': regex }, { 'questions.explanation': regex }]
+        }
+      : {})
   };
 
   const quizzes = await Quiz.find(filter)
@@ -162,9 +162,9 @@ const searchQuizzes = async ({ userId, subjectId, regex, query }) => {
     .select('_id subjectId title questions submitted createdAt updatedAt');
 
   return quizzes.map((quiz) => {
-    const matchedQuestion = (quiz.questions || []).find((question) => (
-      includesQuery(question.question, query) || includesQuery(question.explanation, query)
-    ));
+    const matchedQuestion = (quiz.questions || []).find(
+      (question) => includesQuery(question.question, query) || includesQuery(question.explanation, query)
+    );
 
     return {
       id: quiz._id,

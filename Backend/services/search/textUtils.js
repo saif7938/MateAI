@@ -28,7 +28,11 @@ const tokenize = (text) =>
 const hashQuery = (query) =>
   crypto
     .createHash('sha256')
-    .update(String(query || '').trim().toLowerCase())
+    .update(
+      String(query || '')
+        .trim()
+        .toLowerCase()
+    )
     .digest('hex');
 
 /**
@@ -36,10 +40,17 @@ const hashQuery = (query) =>
  * only looked for the full phrase, which fails for multi-word queries).
  */
 const makeExcerpt = (value, query, maxLength = 180) => {
-  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  const text = String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!text) return '';
   const lower = text.toLowerCase();
-  const terms = [String(query || '').trim().toLowerCase(), ...tokenize(query)].filter(Boolean);
+  const terms = [
+    String(query || '')
+      .trim()
+      .toLowerCase(),
+    ...tokenize(query)
+  ].filter(Boolean);
   const index = terms.map((term) => lower.indexOf(term)).find((position) => position >= 0);
   if (index === undefined) return text.slice(0, maxLength) + (text.length > maxLength ? '...' : '');
   const start = Math.max(0, index - 55);

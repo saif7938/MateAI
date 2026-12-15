@@ -14,7 +14,12 @@ const codeOf = (fn) => {
 
 describe('Group A – input validation', () => {
   test('TC-01 valid input is accepted', () => {
-    expect(validateSearchInput({ q: 'deadlock', type: 'notes', subjectId: '64c000000000000000000001', mode: 'smart' }, config)).toEqual({
+    expect(
+      validateSearchInput(
+        { q: 'deadlock', type: 'notes', subjectId: '64c000000000000000000001', mode: 'smart' },
+        config
+      )
+    ).toEqual({
       query: 'deadlock',
       type: 'notes',
       subjectId: '64c000000000000000000001',
@@ -32,7 +37,11 @@ describe('Group A – input validation', () => {
   });
 
   test('TC-03 wrong data type is rejected with a type error', () => {
-    expect(codeOf(() => validateSearchInput({ q: ['a', 'b'] }, config))).toMatchObject({ code: 'VALIDATION_ERROR', field: 'q', reason: 'type' });
+    expect(codeOf(() => validateSearchInput({ q: ['a', 'b'] }, config))).toMatchObject({
+      code: 'VALIDATION_ERROR',
+      field: 'q',
+      reason: 'type'
+    });
     expect(codeOf(() => validateSearchInput({ q: 42 }, config))).toMatchObject({ field: 'q', reason: 'type' });
     expect(codeOf(() => validateSearchInput(null, config))).toMatchObject({ code: 'VALIDATION_ERROR', field: 'input' });
   });
@@ -40,11 +49,16 @@ describe('Group A – input validation', () => {
   test('TC-04 out-of-range length rejected; boundary values (1 and 300 chars) accepted', () => {
     expect(validateSearchInput({ q: 'a' }, config).query).toBe('a');
     expect(validateSearchInput({ q: 'x'.repeat(300) }, config).query).toHaveLength(300);
-    expect(codeOf(() => validateSearchInput({ q: 'x'.repeat(301) }, config))).toMatchObject({ field: 'q', reason: 'max_length' });
+    expect(codeOf(() => validateSearchInput({ q: 'x'.repeat(301) }, config))).toMatchObject({
+      field: 'q',
+      reason: 'max_length'
+    });
     expect(codeOf(() => validateSearchInput({ q: '   ' }, config))).toMatchObject({ field: 'q', reason: 'missing' });
     expect(codeOf(() => validateSearchInput({ q: 'ok', type: 'videos' }, config))).toMatchObject({ field: 'type' });
     expect(codeOf(() => validateSearchInput({ q: 'ok', mode: 'turbo' }, config))).toMatchObject({ field: 'mode' });
-    expect(codeOf(() => validateSearchInput({ q: 'ok', subjectId: '../etc' }, config))).toMatchObject({ field: 'subjectId' });
+    expect(codeOf(() => validateSearchInput({ q: 'ok', subjectId: '../etc' }, config))).toMatchObject({
+      field: 'subjectId'
+    });
   });
 
   test('TC-05 unsafe or oversized input is sanitised or rejected', () => {

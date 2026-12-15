@@ -32,7 +32,9 @@ class MongoSearchRepository {
   }
 
   async getNotesByIds(ids) {
-    return Note.find({ _id: { $in: ids } }).populate('subjectId', 'name').lean();
+    return Note.find({ _id: { $in: ids } })
+      .populate('subjectId', 'name')
+      .lean();
   }
 
   async replaceChunks(noteId, chunks) {
@@ -61,7 +63,11 @@ class MongoSearchRepository {
   }
 
   async getChunksByIds(ids) {
-    return (await NoteChunk.find({ _id: { $in: ids } }).select('-embedding').lean()).map(toChunk);
+    return (
+      await NoteChunk.find({ _id: { $in: ids } })
+        .select('-embedding')
+        .lean()
+    ).map(toChunk);
   }
 
   async listSearchLogs(limit = 50) {

@@ -33,7 +33,9 @@ const reciprocalRankFusion = (lists, k = 60) => {
       }
     });
   });
-  return [...fused.values()].sort((a, b) => b.fusedScore - a.fusedScore || String(a.chunkId).localeCompare(String(b.chunkId)));
+  return [...fused.values()].sort(
+    (a, b) => b.fusedScore - a.fusedScore || String(a.chunkId).localeCompare(String(b.chunkId))
+  );
 };
 
 /** Keep the highest-ranked chunk of each note, but remember if any chunk matched by keyword/meaning. */

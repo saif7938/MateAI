@@ -17,7 +17,10 @@ let deps = null;
 const buildSearchDeps = ({ config = readSearchConfig(), repository, embeddingProvider, logger, legacy } = {}) => {
   const repo = repository || new (require('../../data/searchRepository.mongo').MongoSearchRepository)();
   const log =
-    logger || new SearchLogger({ filePath: process.env.SEARCH_LOG_FILE || path.join(__dirname, '..', '..', 'logs', 'search.log') });
+    logger ||
+    new SearchLogger({
+      filePath: process.env.SEARCH_LOG_FILE || path.join(__dirname, '..', '..', 'logs', 'search.log')
+    });
 
   let provider = embeddingProvider;
   if (provider === undefined) {

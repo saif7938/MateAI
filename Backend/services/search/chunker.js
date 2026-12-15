@@ -4,7 +4,9 @@
  * (Assignment 2, Section 3.1: NoteChunk ~800 chars).
  */
 const chunkText = (text, { size = 800, overlap = 100 } = {}) => {
-  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  const clean = String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (!clean) return [];
   if (clean.length <= size) return [clean];
 

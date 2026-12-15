@@ -24,7 +24,10 @@ before(async () => {
 test('precondition: every note with text was embedded by the real model', () => {
   const statuses = [...deps.repository.notes.values()].map((n) => n.indexStatus);
   assert.equal(statuses.filter((s) => s === 'indexed').length, 6);
-  assert.deepEqual(deps.sink.filter((e) => e.event === 'index_error'), []);
+  assert.deepEqual(
+    deps.sink.filter((e) => e.event === 'index_error'),
+    []
+  );
 });
 
 after(() => {
@@ -39,7 +42,15 @@ test('TC-26 consistency across 10 repeated runs (same input, same settings)', as
   const rankings = new Set();
   for (let i = 0; i < 10; i += 1) {
     vectors.push((await provider.embed(['why do processes get stuck waiting forever'])).vectors[0]);
-    rankings.add(JSON.stringify((await search('why do processes get stuck waiting forever')).results.map((r) => [r.noteId, r.matchType, r.confidence])));
+    rankings.add(
+      JSON.stringify(
+        (await search('why do processes get stuck waiting forever')).results.map((r) => [
+          r.noteId,
+          r.matchType,
+          r.confidence
+        ])
+      )
+    );
   }
   const maxDiff = Math.max(...vectors.map((v) => Math.max(...v.map((x, j) => Math.abs(x - vectors[0][j])))));
   report.TC26 = { runs: 10, distinctRankings: rankings.size, maxAbsVectorDifference: maxDiff };
@@ -103,7 +114,12 @@ test('TC-28 boundary and rare inputs with the real model -> result or review, ne
 
 test('Paraphrase without shared words is found by meaning (the reason the AI exists)', async () => {
   const out = await search('programs hang because each one holds something the other needs');
-  report.paraphrase = out.results.concat(out.needsReview).map((r) => ({ noteId: r.noteId, matchType: r.matchType, confidence: r.confidence, meaning: r.meaningScore && Number(r.meaningScore.toFixed(3)) }));
+  report.paraphrase = out.results.concat(out.needsReview).map((r) => ({
+    noteId: r.noteId,
+    matchType: r.matchType,
+    confidence: r.confidence,
+    meaning: r.meaningScore && Number(r.meaningScore.toFixed(3))
+  }));
   const ids = report.paraphrase.map((r) => r.noteId);
   assert.equal(out.semanticUsed, true);
   assert.ok(ids.includes('64d000000000000000000001'));

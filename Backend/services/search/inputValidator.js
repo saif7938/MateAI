@@ -12,7 +12,7 @@ const OBJECT_ID = /^[a-f0-9]{24}$/i;
 const sanitizeQuery = (raw) =>
   String(raw)
     .replace(/<[^>]*>/g, ' ') // strip HTML/script tags
-    .replace(/[\u0000-\u001f\u007f]/g, ' ') // strip control characters
+    .replace(/\p{Cc}/gu, ' ') // strip control characters (Unicode category Cc)
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -20,45 +20,36 @@ const sanitizeQuery = (raw) =>
  * @returns {{ query, type, subjectId, mode }} cleaned values
  * @throws AppError(400, 'VALIDATION_ERROR') naming the bad field
  */
-const validateSearchInput = (input, config) => {
-  if (input === null || typeof input !== 'object') {
-    throw new AppError('Search input must be an object.', 400, 'VALIDATION_ERROR', { field: 'input' });
-  }
-  const { q, type = 'all', subjectId = '', mode = 'smart' } = input;
+const fail = (message, details) => {
+  throw new AppError(message, 400, 'VALIDATION_ERROR', details);
+};
 
-  if (q !== undefined && typeof q !== 'string') {
-    throw new AppError('Query "q" must be text.', 400, 'VALIDATION_ERROR', { field: 'q', reason: 'type' });
-  }
+const checkQuery = (q, subjectId, config) => {
+  if (q !== undefined && typeof q !== 'string') fail('Query "q" must be text.', { field: 'q', reason: 'type' });
+  // reject very large payloads before doing any string work on them
   if (typeof q === 'string' && q.length > config.maxQueryLength * 4) {
-    throw new AppError('Query "q" is too long.', 400, 'VALIDATION_ERROR', {
-      field: 'q',
-      reason: 'max_length',
-      max: config.maxQueryLength
-    });
+    fail('Query "q" is too long.', { field: 'q', reason: 'max_length', max: config.maxQueryLength });
   }
   const query = typeof q === 'string' ? sanitizeQuery(q) : '';
-
-  if (!query && !subjectId) {
-    throw new AppError('Query parameter "q" or "subjectId" is required.', 400, 'VALIDATION_ERROR', {
-      field: 'q',
-      reason: 'missing'
-    });
-  }
+  if (!query && !subjectId) fail('Query parameter "q" or "subjectId" is required.', { field: 'q', reason: 'missing' });
   if (query.length > config.maxQueryLength) {
-    throw new AppError('Query "q" is too long.', 400, 'VALIDATION_ERROR', {
-      field: 'q',
-      reason: 'max_length',
-      max: config.maxQueryLength
-    });
+    fail('Query "q" is too long.', { field: 'q', reason: 'max_length', max: config.maxQueryLength });
   }
-  if (!SEARCH_TYPES.includes(type)) {
-    throw new AppError('Invalid search type.', 400, 'VALIDATION_ERROR', { field: 'type', allowed: SEARCH_TYPES });
-  }
-  if (!SEARCH_MODES.includes(mode)) {
-    throw new AppError('Invalid search mode.', 400, 'VALIDATION_ERROR', { field: 'mode', allowed: SEARCH_MODES });
-  }
+  return query;
+};
+
+/**
+ * @returns {{ query, type, subjectId, mode }} cleaned values
+ * @throws AppError(400, 'VALIDATION_ERROR') naming the bad field
+ */
+const validateSearchInput = (input, config) => {
+  if (input === null || typeof input !== 'object') fail('Search input must be an object.', { field: 'input' });
+  const { q, type = 'all', subjectId = '', mode = 'smart' } = input;
+  const query = checkQuery(q, subjectId, config);
+  if (!SEARCH_TYPES.includes(type)) fail('Invalid search type.', { field: 'type', allowed: SEARCH_TYPES });
+  if (!SEARCH_MODES.includes(mode)) fail('Invalid search mode.', { field: 'mode', allowed: SEARCH_MODES });
   if (subjectId && (typeof subjectId !== 'string' || !OBJECT_ID.test(subjectId))) {
-    throw new AppError('Invalid subjectId.', 400, 'VALIDATION_ERROR', { field: 'subjectId', reason: 'format' });
+    fail('Invalid subjectId.', { field: 'subjectId', reason: 'format' });
   }
   return { query, type, subjectId: subjectId || null, mode };
 };

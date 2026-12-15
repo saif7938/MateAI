@@ -39,7 +39,9 @@ const logFile = path.join(__dirname, '..', 'logs', 'demo-search.log');
 
   const server = app.listen(0);
   const port = server.address().port;
-  const token = jwt.sign({ userId: USER_A, email: 'demo@mateai.test' }, process.env.JWT_ACCESS_SECRET, { expiresIn: '5m' });
+  const token = jwt.sign({ userId: USER_A, email: 'demo@mateai.test' }, process.env.JWT_ACCESS_SECRET, {
+    expiresIn: '5m'
+  });
   const url = `http://127.0.0.1:${port}/api/v1/search?${new URLSearchParams({ q: query, type: 'notes' })}`;
 
   t = Date.now();
@@ -55,7 +57,12 @@ const logFile = path.join(__dirname, '..', 'logs', 'demo-search.log');
         degraded: body.degraded,
         degradedReason: body.degradedReason,
         totalCount: body.totalCount,
-        notes: body.results.notes.map((n) => ({ title: n.title, matchLabel: n.matchLabel, confidence: n.confidence, excerpt: n.excerpt.slice(0, 90) })),
+        notes: body.results.notes.map((n) => ({
+          title: n.title,
+          matchLabel: n.matchLabel,
+          confidence: n.confidence,
+          excerpt: n.excerpt.slice(0, 90)
+        })),
         needsReview: body.needsReview.map((n) => ({ title: n.title, confidence: n.confidence }))
       },
       null,

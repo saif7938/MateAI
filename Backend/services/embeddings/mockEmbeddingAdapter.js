@@ -19,7 +19,9 @@ const hashedVector = (text) => {
     vector[digest[0] % DIM] += digest[1] % 2 ? 1 : -1;
   });
   const norm = Math.sqrt(vector.reduce((sum, value) => sum + value * value, 0)) || 1;
-  return norm === 1 && vector.every((v) => v === 0) ? vector.map((_, i) => (i === 0 ? 1 : 0)) : vector.map((v) => v / norm);
+  return norm === 1 && vector.every((v) => v === 0)
+    ? vector.map((_, i) => (i === 0 ? 1 : 0))
+    : vector.map((v) => v / norm);
 };
 
 class MockEmbeddingAdapter extends EmbeddingProvider {

@@ -20,7 +20,14 @@ describe('Group B – deterministic business rules', () => {
     for (let i = 0; i < 10; i += 1) {
       const index = new Bm25Index(docs);
       const fused = reciprocalRankFusion([
-        index.search('deadlock waiting processes').map((h, r) => ({ chunkId: h.doc.id, noteId: h.doc.id, userId: 'u', rank: r + 1, score: h.score, source: 'keyword' }))
+        index.search('deadlock waiting processes').map((h, r) => ({
+          chunkId: h.doc.id,
+          noteId: h.doc.id,
+          userId: 'u',
+          rank: r + 1,
+          score: h.score,
+          source: 'keyword'
+        }))
       ]);
       outputs.add(JSON.stringify(fused));
     }
@@ -61,12 +68,26 @@ describe('Group B – deterministic business rules', () => {
     expect(classify({ keywordScore: null, meaningScore: config.scoreFloor - 0.0001 }, config).route).toBe('drop');
     expect(classify({ keywordScore: null, meaningScore: config.highThreshold }, config).confidence).toBe('high');
     expect(classify({ keywordScore: 3, meaningScore: 0.1 }, config).matchType).toBe('both');
-    expect(classify({ keywordScore: 3, meaningScore: null }, config)).toEqual({ matchType: 'keyword', confidence: 'rule', route: 'main' });
+    expect(classify({ keywordScore: 3, meaningScore: null }, config)).toEqual({
+      matchType: 'keyword',
+      confidence: 'rule',
+      route: 'main'
+    });
   });
 
   test('finalize enforces ownership, de-duplication and the 20-result limit', () => {
-    const many = Array.from({ length: 30 }, (_, i) => ({ noteId: `n${i}`, chunkId: `n${i}:0`, userId: 'u1', keywordScore: 1, meaningScore: null }));
-    const withBad = [{ noteId: 'x', chunkId: 'x:0', userId: 'intruder', keywordScore: 9, meaningScore: null }, ...many, many[0]];
+    const many = Array.from({ length: 30 }, (_, i) => ({
+      noteId: `n${i}`,
+      chunkId: `n${i}:0`,
+      userId: 'u1',
+      keywordScore: 1,
+      meaningScore: null
+    }));
+    const withBad = [
+      { noteId: 'x', chunkId: 'x:0', userId: 'intruder', keywordScore: 9, meaningScore: null },
+      ...many,
+      many[0]
+    ];
     const out = finalize(withBad, { userId: 'u1', config });
     expect(out.results).toHaveLength(20);
     expect(out.results.every((r) => r.userId === 'u1')).toBe(true);

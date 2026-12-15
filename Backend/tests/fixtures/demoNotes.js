@@ -21,7 +21,7 @@ const notes = [
     extractedText:
       'A deadlock is a situation in which a set of processes are blocked because each process is holding a resource ' +
       'and waiting for another resource held by some other process. The four Coffman conditions are mutual exclusion, ' +
-      'hold and wait, no preemption and circular wait. Deadlock prevention breaks one of these conditions. The banker\'s ' +
+      "hold and wait, no preemption and circular wait. Deadlock prevention breaks one of these conditions. The banker's " +
       'algorithm is used for deadlock avoidance, and a resource allocation graph can be used for detection.'
   },
   {

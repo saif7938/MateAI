@@ -1,0 +1,2 @@
+[('complexity', 9), ('max-lines-per-function', 3), ('no-unused-vars', 2), ('max-depth', 1), ('no-control-regex', 1)]
+[('controllers/note.controller.js', 2), ('controllers/result.controller.js', 2), ('controllers/search.controller.js', 2), ('services/ai.service.js', 2), ('services/search/inputValidator.js', 2), ('services/search/searchService.js', 2), ('tests/integration/searchService.test.js', 2), ('controllers/dashboard.controller.js', 1), ('controllers/quiz.controller.js', 1)]

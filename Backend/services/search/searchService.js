@@ -48,6 +48,21 @@ class CircuitBreaker {
   }
 }
 
+// Error code -> fallback reason recorded in the log
+const FALLBACK_REASON = { AI_TIMEOUT: 'timeout', AI_MALFORMED_OUTPUT: 'malformed_output' };
+// Reasons that are the student's own choice: keyword results are expected, not "degraded"
+const USER_CHOICES = ['user_keyword_mode', 'user_opt_out', 'flag_off'];
+
+const round = (value) => (value === null || value === undefined ? null : Number(value.toFixed(4)));
+const summarizeHit = (r) => ({
+  noteId: String(r.noteId),
+  chunkId: String(r.chunkId),
+  matchType: r.matchType,
+  confidence: r.confidence,
+  meaningScore: round(r.meaningScore),
+  keywordScore: round(r.keywordScore)
+});
+
 const withTimeout = (work, timeoutMs) => {
   const controller = new AbortController();
   let timer;
@@ -69,8 +84,7 @@ class SearchService {
     this.provider = embeddingProvider; // may be null when AI is not configured
     this.logger = logger;
     this.breaker =
-      breaker ||
-      new CircuitBreaker({ failureLimit: config.breakerFailureLimit, cooldownMs: config.breakerCooldownMs });
+      breaker || new CircuitBreaker({ failureLimit: config.breakerFailureLimit, cooldownMs: config.breakerCooldownMs });
   }
 
   /** Decide whether the AI step may run; returns null if yes, else the reason. */
@@ -107,6 +121,70 @@ class SearchService {
   }
 
   /**
+   * AI step with all its fallbacks. Never throws: returns the semantic hits it
+   * may use, or an empty list and the reason the keyword result must be used.
+   */
+  async tryAiStep({ userId, subjectId, query, mode, userPrefs, timings }) {
+    const empty = { hits: [], modelVersion: null, maskedFields: [], violations: [], aiError: null };
+    const skipReason = await this.semanticSkipReason({ userId, mode, userPrefs });
+    if (skipReason) return { ...empty, reason: skipReason };
+
+    try {
+      const semantic = await this.runSemantic({ userId, subjectId, query, timings });
+      const violations = validateSemanticHits(semantic.hits, { userId, modelVersion: semantic.modelVersion });
+      if (violations.length) {
+        this.breaker.recordFailure();
+        return { ...empty, modelVersion: semantic.modelVersion, violations, reason: 'rule_violation' };
+      }
+      this.breaker.recordSuccess();
+      return {
+        ...empty,
+        // D-01 fix: a vector-search candidate below the score floor is not a meaning match
+        hits: semantic.hits.filter((hit) => hit.score >= this.config.scoreFloor),
+        modelVersion: semantic.modelVersion,
+        maskedFields: semantic.maskedFields,
+        reason: null
+      };
+    } catch (err) {
+      this.breaker.recordFailure();
+      return {
+        ...empty,
+        aiError: err.errorCode || err.name || 'AI_ERROR',
+        reason: FALLBACK_REASON[err.errorCode] || 'provider_error'
+      };
+    }
+  }
+
+  writeLog({ requestId, userId, query, mode, ai, timings, latencyMs, outcome }) {
+    const semanticUsed = !ai.reason;
+    const log = this.logger.write({
+      event: 'search',
+      requestId,
+      userId,
+      queryHash: hashQuery(query),
+      queryLength: query.length,
+      mode,
+      semanticUsed,
+      degraded: !semanticUsed && !USER_CHOICES.includes(ai.reason),
+      degradedReason: ai.reason,
+      aiError: ai.aiError,
+      modelVersion: ai.modelVersion || this.provider?.modelVersion || null,
+      latencyMs,
+      timings,
+      maskedFields: ai.maskedFields,
+      ruleViolations: ai.violations.length,
+      dropped: outcome.dropped,
+      results: outcome.results.map(summarizeHit),
+      reviewCount: outcome.needsReview.length,
+      reviewNoteIds: outcome.needsReview.map((r) => String(r.noteId))
+    });
+    if (ai.violations.length) {
+      this.logger.write({ event: 'security', requestId, type: 'ai_rule_violation', violations: ai.violations });
+    }
+    return log;
+  }
+
+  /**
    * @param {object} params
    * @param {string} params.userId   from the verified JWT
    * @param {object} params.input    raw { q, type, subjectId, mode }
@@ -115,102 +193,39 @@ class SearchService {
   async searchNotes({ userId, input, userPrefs = null }) {
     const requestId = crypto.randomUUID();
     const startedAt = Date.now();
-    if (!isValidUserId(String(userId))) {
-      throw new AppError('Invalid user.', 401, 'INVALID_USER');
-    }
+    if (!isValidUserId(String(userId))) throw new AppError('Invalid user.', 401, 'INVALID_USER');
+    const owner = String(userId);
     const { query, subjectId, mode } = validateSearchInput(input, this.config); // 2nd validation layer
     const timings = {};
 
     const lexicalStarted = Date.now();
     const keywordHits = await this.lexical.retrieve({
-      userId: String(userId),
+      userId: owner,
       subjectId,
       query,
       limit: this.config.candidatesPerRetriever
     });
     timings.lexicalMs = Date.now() - lexicalStarted;
 
-    let degradedReason = await this.semanticSkipReason({ userId: String(userId), mode, userPrefs });
-    let semanticHits = [];
-    let modelVersion = null;
-    let maskedFields = [];
-    let violations = [];
-    let aiError = null;
-
-    if (!degradedReason) {
-      try {
-        const semantic = await this.runSemantic({ userId: String(userId), subjectId, query, timings });
-        modelVersion = semantic.modelVersion;
-        maskedFields = semantic.maskedFields;
-        violations = validateSemanticHits(semantic.hits, { userId: String(userId), modelVersion });
-        if (violations.length) {
-          degradedReason = 'rule_violation';
-          this.breaker.recordFailure();
-        } else {
-          // D-01 fix: a vector-search candidate below the score floor is not a meaning match
-          semanticHits = semantic.hits.filter((hit) => hit.score >= this.config.scoreFloor);
-          this.breaker.recordSuccess();
-        }
-      } catch (err) {
-        this.breaker.recordFailure();
-        aiError = err.errorCode || err.name || 'AI_ERROR';
-        degradedReason =
-          err.errorCode === 'AI_TIMEOUT' ? 'timeout' : err.errorCode === 'AI_MALFORMED_OUTPUT' ? 'malformed_output' : 'provider_error';
-      }
-    }
-
-    const fused = reciprocalRankFusion([keywordHits, semanticHits], this.config.rrfK);
-    const { results, needsReview, dropped } = finalize(bestChunkPerNote(fused), {
-      userId: String(userId),
-      config: this.config
-    });
+    const ai = await this.tryAiStep({ userId: owner, subjectId, query, mode, userPrefs, timings });
+    const fused = reciprocalRankFusion([keywordHits, ai.hits], this.config.rrfK);
+    const outcome = finalize(bestChunkPerNote(fused), { userId: owner, config: this.config });
 
     const latencyMs = Date.now() - startedAt;
-    const semanticUsed = !degradedReason;
-    const log = this.logger.write({
-      event: 'search',
-      requestId,
-      userId: String(userId),
-      queryHash: hashQuery(query),
-      queryLength: query.length,
-      mode,
-      semanticUsed,
-      degraded: semanticUsed ? false : !['user_keyword_mode', 'user_opt_out', 'flag_off'].includes(degradedReason),
-      degradedReason,
-      aiError,
-      modelVersion: modelVersion || this.provider?.modelVersion || null,
-      latencyMs,
-      timings,
-      maskedFields,
-      ruleViolations: violations.length,
-      dropped,
-      results: results.map((r) => ({
-        noteId: String(r.noteId),
-        chunkId: String(r.chunkId),
-        matchType: r.matchType,
-        confidence: r.confidence,
-        meaningScore: r.meaningScore === null ? null : Number(r.meaningScore.toFixed(4)),
-        keywordScore: r.keywordScore === null ? null : Number(r.keywordScore.toFixed(4))
-      })),
-      reviewCount: needsReview.length,
-      reviewNoteIds: needsReview.map((r) => String(r.noteId))
-    });
-    if (violations.length) {
-      this.logger.write({ event: 'security', requestId, type: 'ai_rule_violation', violations });
-    }
+    const log = this.writeLog({ requestId, userId: owner, query, mode, ai, timings, latencyMs, outcome });
     if (this.repository.saveSearchLog) await this.repository.saveSearchLog(log);
 
     return {
       requestId,
       query,
       mode,
-      semanticUsed,
+      semanticUsed: log.semanticUsed,
       degraded: log.degraded,
-      degradedReason,
+      degradedReason: ai.reason,
       modelVersion: log.modelVersion,
       latencyMs,
-      results,
-      needsReview
+      results: outcome.results,
+      needsReview: outcome.needsReview
     };
   }
 }

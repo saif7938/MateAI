@@ -1,0 +1,6 @@
+Checking formatting...
+[warn] tests/ai/realModel.test.js
+[warn] tests/integration/api.test.js
+[warn] tests/unit/businessRules.test.js
+[error] No files matching the pattern were found: "scripts/eval/**/*.js".
+[warn] Code style issues found in 3 files. Run Prettier with --write to fix.

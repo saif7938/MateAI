@@ -1,0 +1,19 @@
+
+/home/claude/mateai-a3/Backend/controllers/search.controller.js
+  19:48  warning  Arrow function has a complexity of 21. Maximum allowed is 12        complexity
+  52:46  warning  Async arrow function has a complexity of 20. Maximum allowed is 12  complexity
+
+/home/claude/mateai-a3/Backend/services/search/inputValidator.js
+  15:14  error    Unexpected control character(s) in regular expression: \x00, \x1f  no-control-regex
+  23:45  warning  Arrow function has a complexity of 20. Maximum allowed is 12       complexity
+
+/home/claude/mateai-a3/Backend/services/search/searchService.js
+  115:3  warning  Async method 'searchNotes' has too many lines (94). Maximum allowed is 80  max-lines-per-function
+  115:3  warning  Async method 'searchNotes' has a complexity of 16. Maximum allowed is 12   complexity
+
+/home/claude/mateai-a3/Backend/tests/integration/searchService.test.js
+  132:78  error  'indexedAt' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  135:77  error  'indexedAt' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+✖ 8 problems (3 errors, 5 warnings)
+

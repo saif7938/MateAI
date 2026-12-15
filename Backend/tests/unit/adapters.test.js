@@ -26,16 +26,22 @@ describe('Group C – AI adapter', () => {
   });
 
   test('TC-24 (unit) sensitive data is masked before an external call', () => {
-    const { text, found } = maskSensitive('mail razi@example.com or call +92 300 1234567, CNIC 35202-1234567-1 about paging');
+    const { text, found } = maskSensitive(
+      'mail razi@example.com or call +92 300 1234567, CNIC 35202-1234567-1 about paging'
+    );
     expect(text).toBe('mail [EMAIL] or call [PHONE], CNIC [ID] about paging');
     expect(found.sort()).toEqual(['cnic', 'email', 'phone']);
   });
 
   test('provider not on the allow-list is refused at start-up', () => {
     const provider = new MockEmbeddingAdapter({ host: 'evil.example.com' });
-    expect(() => assertAllowedProvider(provider, ['local'])).toThrow(expect.objectContaining({ errorCode: 'AI_PROVIDER_NOT_ALLOWED' }));
+    expect(() => assertAllowedProvider(provider, ['local'])).toThrow(
+      expect.objectContaining({ errorCode: 'AI_PROVIDER_NOT_ALLOWED' })
+    );
     const config = readSearchConfig({ EMBEDDING_PROVIDER: 'gemini', EMBEDDING_PROVIDER_ALLOWLIST: 'local' });
-    expect(() => createEmbeddingProvider(config)).toThrow(expect.objectContaining({ errorCode: 'AI_PROVIDER_NOT_ALLOWED' }));
+    expect(() => createEmbeddingProvider(config)).toThrow(
+      expect.objectContaining({ errorCode: 'AI_PROVIDER_NOT_ALLOWED' })
+    );
   });
 
   describe('GeminiEmbeddingAdapter (mocked fetch, no real key)', () => {
@@ -46,8 +52,16 @@ describe('Group C – AI adapter', () => {
 
     test('sends the key in a header, not the URL, and parses vectors', async () => {
       process.env.GEMINI_API_KEY = 'test-key-not-real';
-      const fetchImpl = jest.fn(async () => ({ ok: true, status: 200, json: async () => ({ embeddings: [{ values: [0.6, 0.8] }] }) }));
-      const adapter = new GeminiEmbeddingAdapter({ baseUrl: 'https://generativelanguage.googleapis.com/v1beta', dimensions: 2, fetchImpl });
+      const fetchImpl = jest.fn(async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ embeddings: [{ values: [0.6, 0.8] }] })
+      }));
+      const adapter = new GeminiEmbeddingAdapter({
+        baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+        dimensions: 2,
+        fetchImpl
+      });
       const out = await adapter.embed(['hello']);
       expect(out.vectors).toEqual([[0.6, 0.8]]);
       const [url, options] = fetchImpl.mock.calls[0];
@@ -58,14 +72,22 @@ describe('Group C – AI adapter', () => {
     test('TC-25 (unit) invalid credentials raise AI_AUTH_FAILED without echoing the key', async () => {
       process.env.GEMINI_API_KEY = 'wrong-key-123';
       const fetchImpl = jest.fn(async () => ({ ok: false, status: 403, json: async () => ({}) }));
-      const adapter = new GeminiEmbeddingAdapter({ baseUrl: 'https://generativelanguage.googleapis.com/v1beta', fetchImpl });
+      const adapter = new GeminiEmbeddingAdapter({
+        baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+        fetchImpl
+      });
       await expect(adapter.embed(['x'])).rejects.toMatchObject({ errorCode: 'AI_AUTH_FAILED' });
-      await adapter.embed(['x']).catch((err) => expect(JSON.stringify({ m: err.message, d: err.details })).not.toContain('wrong-key-123'));
+      await adapter
+        .embed(['x'])
+        .catch((err) => expect(JSON.stringify({ m: err.message, d: err.details })).not.toContain('wrong-key-123'));
     });
 
     test('missing key -> AI_NOT_CONFIGURED', async () => {
       delete process.env.GEMINI_API_KEY;
-      const adapter = new GeminiEmbeddingAdapter({ baseUrl: 'https://generativelanguage.googleapis.com/v1beta', fetchImpl: jest.fn() });
+      const adapter = new GeminiEmbeddingAdapter({
+        baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+        fetchImpl: jest.fn()
+      });
       await expect(adapter.embed(['x'])).rejects.toMatchObject({ errorCode: 'AI_NOT_CONFIGURED' });
     });
   });
