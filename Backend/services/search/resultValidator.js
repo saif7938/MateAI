@@ -40,6 +40,8 @@ const finalize = (noteHits, { userId, config }) => {
     }
     seen.add(key);
     const label = classify(hit, config);
+    // 'suggest' strategy: a meaning-only hit never enters the main ranking, it is only suggested
+    if (config.fusion === 'suggest' && label.matchType === 'meaning' && label.route === 'main') label.route = 'review';
     if (label.route === 'drop') {
       dropped.belowFloor += 1;
       return;

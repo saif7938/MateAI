@@ -1,0 +1,33 @@
+
+== validation / question (n=1000)
+legacy    R@1 0.000  R@5 0.000  R@20 0.000  MRR@20 0.000  p50 0.16ms p95 0.42ms
+bm25      R@1 0.796  R@5 0.935  R@20 0.977  MRR@20 0.857  p50 0.12ms p95 0.34ms
+dense     R@1 0.733  R@5 0.927  R@20 0.992  MRR@20 0.818  p50 0.42ms p95 0.53ms
+rrf       R@1 0.798  R@5 0.958  R@20 0.994  MRR@20 0.868  p50 0.02ms p95 0.05ms
+deployed  R@1 0.799  R@5 0.954  R@20 0.992  MRR@20 0.868  p50 0.03ms p95 0.06ms
+
+== validation / keyword (n=1000)
+legacy    R@1 0.203  R@5 0.493  R@20 0.695  MRR@20 0.327  p50 0.29ms p95 0.41ms
+bm25      R@1 0.289  R@5 0.533  R@20 0.701  MRR@20 0.400  p50 0.02ms p95 0.07ms
+dense     R@1 0.162  R@5 0.346  R@20 0.558  MRR@20 0.250  p50 0.42ms p95 0.52ms
+rrf       R@1 0.274  R@5 0.559  R@20 0.767  MRR@20 0.400  p50 0.01ms p95 0.02ms
+deployed  R@1 0.286  R@5 0.542  R@20 0.713  MRR@20 0.400  p50 0.01ms p95 0.03ms
+
+== validation / keywords3 (n=1000)
+legacy    R@1 0.050  R@5 0.054  R@20 0.055  MRR@20 0.051  p50 0.26ms p95 0.41ms
+bm25      R@1 0.582  R@5 0.810  R@20 0.915  MRR@20 0.682  p50 0.07ms p95 0.20ms
+dense     R@1 0.459  R@5 0.686  R@20 0.878  MRR@20 0.568  p50 0.41ms p95 0.57ms
+rrf       R@1 0.557  R@5 0.808  R@20 0.946  MRR@20 0.670  p50 0.02ms p95 0.04ms
+deployed  R@1 0.562  R@5 0.826  R@20 0.934  MRR@20 0.678  p50 0.02ms p95 0.04ms
+
+== validation / typo (n=1000)
+legacy    R@1 0.000  R@5 0.000  R@20 0.000  MRR@20 0.000  p50 0.15ms p95 0.44ms
+bm25      R@1 0.727  R@5 0.879  R@20 0.940  MRR@20 0.792  p50 0.10ms p95 0.30ms
+dense     R@1 0.625  R@5 0.880  R@20 0.961  MRR@20 0.734  p50 0.45ms p95 0.67ms
+rrf       R@1 0.729  R@5 0.923  R@20 0.981  MRR@20 0.815  p50 0.02ms p95 0.04ms
+deployed  R@1 0.723  R@5 0.913  R@20 0.964  MRR@20 0.807  p50 0.03ms p95 0.05ms
+
+bootstrap (question): {"deployedVsBm25":{"meanDiff":0.010669488741392771,"ci95":[-0.0020308913308913316,0.023170991508491525]},"rrfVsBm25":{"meanDiff":0.010885122187753773,"ci95":[-0.0018320220843827616,0.022804911815051135]},"denseVsBm25":{"meanDiff":-0.039617763772175546,"ci95":[-0.0622068067768145,-0.020131122021253615]}}
+gold cosine percentiles: {"p05":0.3502,"p25":0.5159,"p50":0.6046}
+dense top-1 precision: {"0.2":{"n":1000,"precision":0.733},"0.3":{"n":993,"precision":0.7371601208459214},"0.4":{"n":944,"precision":0.75},"0.45":{"n":900,"precision":0.75},"0.5":{"n":823,"precision":0.7521263669501823},"0.55":{"n":734,"precision":0.7534059945504087},"0.6":{"n":581,"precision":0.7521514629948365},"0.65":{"n":396,"precision":0.7828282828282829},"0.7":{"n":231,"precision":0.7965367965367965}}
+embedding: {"paragraphsMs":0,"paragraphsCached":true,"queriesMs":{"question":0,"keyword":0,"keywords3":0,"typo":0},"matrixBytes":916992,"rssMB":{"beforeModel":46,"afterAll":124}}

@@ -55,4 +55,40 @@ const bestChunkPerNote = (fusedChunks) => {
   return [...byNote.values()];
 };
 
-module.exports = { reciprocalRankFusion, bestChunkPerNote };
+/**
+ * 'suggest' strategy: keyword hits keep their BM25 order; meaning scores are attached to them
+ * for labelling only; meaning-only hits follow, by score (they are routed to review later).
+ */
+const keywordFirst = (keywordHits, meaningHits) => {
+  const meaningById = new Map(meaningHits.map((h) => [String(h.chunkId), h]));
+  const main = keywordHits.map((hit) => ({
+    chunkId: hit.chunkId,
+    noteId: hit.noteId,
+    userId: hit.userId,
+    subjectId: hit.subjectId,
+    fusedScore: hit.score,
+    keywordRank: hit.rank,
+    keywordScore: hit.score,
+    meaningRank: meaningById.get(String(hit.chunkId))?.rank ?? null,
+    meaningScore: meaningById.get(String(hit.chunkId))?.score ?? null,
+    matchedTerms: hit.matchedTerms || []
+  }));
+  const inMain = new Set(main.map((h) => String(h.chunkId)));
+  const meaningOnly = meaningHits
+    .filter((h) => !inMain.has(String(h.chunkId)))
+    .map((hit) => ({
+      chunkId: hit.chunkId,
+      noteId: hit.noteId,
+      userId: hit.userId,
+      subjectId: hit.subjectId,
+      fusedScore: 0,
+      keywordRank: null,
+      keywordScore: null,
+      meaningRank: hit.rank,
+      meaningScore: hit.score,
+      matchedTerms: []
+    }));
+  return [...main, ...meaningOnly];
+};
+
+module.exports = { reciprocalRankFusion, bestChunkPerNote, keywordFirst };

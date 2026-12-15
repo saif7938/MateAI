@@ -1,0 +1,29 @@
+FAIL tests/integration/searchService.test.js
+  ● Group B/C/D – integration › TC-12 high-confidence result (threshold + 0.05) is accepted automatically
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "64d0000000000000000000aa",
+    - ]
+    + Array []
+
+       99 |     const { deps, note } = await scriptedDeps(0.45 + 0.05);
+      100 |     const out = await search(deps, 'why do processes get stuck');
+    > 101 |     expect(out.results.map((r) => r.noteId)).toEqual([note.id]);
+          |                                              ^
+      102 |     expect(out.results[0]).toMatchObject({ matchType: 'meaning', confidence: 'medium' });
+      103 |     expect(out.needsReview).toHaveLength(0);
+      104 |   });
+
+      at Object.toEqual (tests/integration/searchService.test.js:101:46)
+
+
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       1 failed, 61 passed, 62 total
+Snapshots:   0 total
+Time:        1.027 s, estimated 2 s
+Ran all test suites.

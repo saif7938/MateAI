@@ -95,12 +95,29 @@ describe('Group B/C/D – integration', () => {
     expect(outA.results.map((r) => r.noteId)).toEqual(outB.results.map((r) => r.noteId));
   });
 
-  test('TC-12 high-confidence result (threshold + 0.05) is accepted automatically', async () => {
-    const { deps, note } = await scriptedDeps(0.45 + 0.05);
+  test('TC-12 (rrf mode) result above the review threshold (+0.05) is accepted automatically', async () => {
+    const { deps, note } = await scriptedDeps(0.45 + 0.05, { SEARCH_FUSION: 'rrf' });
     const out = await search(deps, 'why do processes get stuck');
     expect(out.results.map((r) => r.noteId)).toEqual([note.id]);
     expect(out.results[0]).toMatchObject({ matchType: 'meaning', confidence: 'medium' });
     expect(out.needsReview).toHaveLength(0);
+  });
+
+  test('TC-12b (suggest mode, default) the same meaning-only result is only suggested, never auto-accepted', async () => {
+    const { deps, note } = await scriptedDeps(0.45 + 0.05);
+    expect(deps.config.fusion).toBe('suggest');
+    const out = await search(deps, 'why do processes get stuck');
+    expect(out.results).toHaveLength(0);
+    expect(out.needsReview.map((r) => r.noteId)).toEqual([note.id]);
+    expect(out.needsReview[0]).toMatchObject({ matchType: 'meaning', confidence: 'medium' });
+  });
+
+  test('suggest mode: main list order is exactly the BM25 order', async () => {
+    const deps = await buildTestDeps();
+    const query = 'processes waiting resource';
+    const lexical = await deps.searchService.lexical.retrieve({ userId: USER_A, query, limit: 50 });
+    const out = await search(deps, query);
+    expect(out.results.map((r) => r.noteId)).toEqual([...new Set(lexical.map((h) => h.noteId))].slice(0, 20));
   });
 
   test('TC-13 low-confidence result (threshold - 0.05) goes to human review, not the main list', async () => {
@@ -165,7 +182,7 @@ describe('Group B/C/D – integration', () => {
 
 describe('Regression tests for defects found in Assignment 3', () => {
   test('D-01 a keyword hit whose meaning score is below the floor is NOT labelled "both/high"', async () => {
-    const { deps, note } = await scriptedDeps(0.2); // cosine 0.2 < floor 0.30
+    const { deps, note } = await scriptedDeps(0.2); // cosine 0.2 < floor 0.35
     await deps.repository.replaceChunks(note.id, [
       {
         chunkId: `${note.id}:0`,
@@ -183,8 +200,8 @@ describe('Regression tests for defects found in Assignment 3', () => {
     expect(out.results[0]).toMatchObject({ matchType: 'keyword', confidence: 'rule' });
   });
 
-  test('D-01 keyword + weak-but-valid meaning (between floor and review threshold) is "both/medium"', async () => {
-    const { deps, note } = await scriptedDeps(0.35);
+  test('D-01 keyword + weak-but-valid meaning (between floor 0.35 and review threshold 0.45) is "both/medium"', async () => {
+    const { deps, note } = await scriptedDeps(0.4);
     await deps.repository.replaceChunks(note.id, [
       {
         chunkId: `${note.id}:0`,

@@ -50,10 +50,16 @@ const readSearchConfig = (env = process.env) => ({
   breakerFailureLimit: toNumber(env.SEARCH_BREAKER_FAILURES, 3),
   breakerCooldownMs: toNumber(env.SEARCH_BREAKER_COOLDOWN_MS, 5 * 60 * 1000),
 
-  // Confidence policy for meaning-only matches (R8). Tuned on the validation split.
-  scoreFloor: toNumber(env.SEARCH_SCORE_FLOOR, 0.3),
+  // Confidence policy for meaning-only matches (R8). Set on the VALIDATION split (A3 Q4a):
+  // floor = 5th percentile of the correct passage's cosine; review/high from the precision bands.
+  scoreFloor: toNumber(env.SEARCH_SCORE_FLOOR, 0.35),
   reviewThreshold: toNumber(env.SEARCH_REVIEW_THRESHOLD, 0.45),
-  highThreshold: toNumber(env.SEARCH_HIGH_THRESHOLD, 0.6),
+  highThreshold: toNumber(env.SEARCH_HIGH_THRESHOLD, 0.65),
+
+  // Fusion strategy (A3 decision, Q4(d)):
+  //  'suggest' = BM25 keeps the main ranking; meaning-only hits are shown only as "possible matches"
+  //  'rrf'     = reciprocal rank fusion of BM25 and meaning lists (A1 design; failed the gate on SQuAD)
+  fusion: ['suggest', 'rrf'].includes(env.SEARCH_FUSION) ? env.SEARCH_FUSION : 'suggest',
 
   // Fusion and limits
   rrfK: toNumber(env.SEARCH_RRF_K, 60),

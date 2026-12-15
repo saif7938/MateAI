@@ -11,7 +11,7 @@
  */
 const crypto = require('crypto');
 const { validateSearchInput, isValidUserId } = require('./inputValidator');
-const { reciprocalRankFusion, bestChunkPerNote } = require('./rankFusion');
+const { reciprocalRankFusion, bestChunkPerNote, keywordFirst } = require('./rankFusion');
 const { validateSemanticHits, finalize } = require('./resultValidator');
 const { hashQuery } = require('./textUtils');
 const { validateEmbeddingResult } = require('../embeddings/embeddingProvider');
@@ -208,7 +208,10 @@ class SearchService {
     timings.lexicalMs = Date.now() - lexicalStarted;
 
     const ai = await this.tryAiStep({ userId: owner, subjectId, query, mode, userPrefs, timings });
-    const fused = reciprocalRankFusion([keywordHits, ai.hits], this.config.rrfK);
+    const fused =
+      this.config.fusion === 'suggest'
+        ? keywordFirst(keywordHits, ai.hits)
+        : reciprocalRankFusion([keywordHits, ai.hits], this.config.rrfK);
     const outcome = finalize(bestChunkPerNote(fused), { userId: owner, config: this.config });
 
     const latencyMs = Date.now() - startedAt;
