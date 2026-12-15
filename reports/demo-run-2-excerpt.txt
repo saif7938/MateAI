@@ -1,0 +1,29 @@
+> GET /api/v1/search?q=why do processes get stuck waiting forever&type=notes  ->  HTTP 200 in 81 ms
+{
+  "engine": "hybrid",
+  "searchId": "baba7807-5e51-415f-aded-5067894f6f39",
+  "semanticUsed": true,
+  "degraded": false,
+  "degradedReason": null,
+  "totalCount": 3,
+  "notes": [
+    {
+      "title": "Deadlocks – Lecture 7",
+      "matchLabel": "Keyword + meaning",
+      "confidence": "medium",
+      "excerpt": "A deadlock is a situation in which a set of processes are blocked because each process is "
+    },
+    {
+      "title": "CPU Scheduling",
+      "matchLabel": "Keyword + meaning",
+      "confidence": "medium",
+      "excerpt": "... in priority scheduling; ageing raises the priority of processes that wait for a long t"
+    },
+    {
+      "title": "Virtual Memory and Paging",
+      "matchLabel": "Keyword match",
+      "confidence": "rule",
+      "excerpt": "... system spends more time swapping pages than executing processes. LRU and FIFO are comm"
+    }
+  ],
+  "needsReview": []

@@ -1,0 +1,559 @@
+(node:1211) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 88 ],
+        location: 'cpu',
+        data: BigInt64Array(88) [
+           101n,  1037n,  2757n,  7878n,  2003n, 1037n,  3663n,
+          1999n,  2029n,  1037n,  2275n,  1997n, 6194n,  2024n,
+          8534n,  2138n,  2169n,  2832n,  2003n, 3173n,  1037n,
+          7692n,  1998n,  3403n,  2005n,  2178n, 7692n,  2218n,
+          2011n,  2070n,  2060n,  2832n,  1012n, 1996n,  2176n,
+          2522n,  4246n,  2386n,  3785n,  2024n, 8203n, 15945n,
+          1010n,  2907n,  1998n,  3524n,  1010n, 2053n,  3653n,
+          6633n, 16790n,  1998n,  8206n,  3524n, 1012n,  2757n,
+          7878n,  9740n,  7807n,  2028n,  1997n, 2122n,  3785n,
+          1012n,  1996n, 13448n,  1005n,  1055n, 9896n,  2003n,
+          2109n,  2005n,  2757n,  7878n, 24685n, 1010n,  1998n,
+          1037n,  7692n, 16169n, 10629n,  2064n, 2022n,  2109n,
+          2005n, 10788n,  1012n,   102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 88 ],
+        location: 'cpu',
+        data: BigInt64Array(88) [
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 88 ],
+        location: 'cpu',
+        data: BigInt64Array(88) [
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 74 ],
+        location: 'cpu',
+        data: BigInt64Array(74) [
+           101n, 17368n, 19940n,  7288n,  2029n,  3201n, 2832n,
+          3216n,  2279n,  1012n,  2034n,  1011n,  2272n, 2034n,
+          1011n,  2366n,  2003n,  3722n,  2021n, 17567n, 2013n,
+          1996n,  9549n,  3466n,  1012n, 20047n,  3105n, 2034n,
+          7163n, 28732n,  2015n,  2779n,  3403n,  2051n, 1012n,
+          2461n,  5863n,  3957n,  2169n,  2832n,  1037n, 2051n,
+          8559n,  1998n,  2003n,  2109n,  1999n,  2051n, 1011n,
+          6631n,  3001n,  1012n, 22611n,  2064n,  4148n, 1999n,
+          9470n, 19940n,  1025n,  2287n,  2075n, 13275n, 1996n,
+          9470n,  1997n,  6194n,  2008n,  3524n,  2005n, 1037n,
+          2146n,  2051n,  1012n,   102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 74 ],
+        location: 'cpu',
+        data: BigInt64Array(74) [
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 74 ],
+        location: 'cpu',
+        data: BigInt64Array(74) [
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 85 ],
+        location: 'cpu',
+        data: BigInt64Array(85) [
+            101n,  7484n,  3638n, 11082n, 1037n,  2565n,  2224n,
+           2062n,  3638n,  2084n,  2003n, 8186n,  5361n,  1012n,
+           3638n,  2003n,  4055n,  2046n, 4964n,  1011n,  2946n,
+           5530n,  1998n, 11048n,  1012n, 1037n,  3931n,  2795n,
+           7341n,  7484n,  5530n,  2000n, 3558n, 11048n,  1012n,
+           1037n,  3931n,  6346n,  5158n, 2043n,  1996n,  3931n,
+           2003n,  2025n,  1999n,  2364n, 3638n,  1010n,  1998n,
+           1996n,  4082n,  2291n, 15665n, 2009n,  2013n,  9785n,
+           1012n, 27042n,  2075n,  6433n, 2043n,  1996n,  2291n,
+          15970n,  2062n,  2051n, 19948n, 4691n,  5530n,  2084n,
+          23448n,  6194n,  1012n,  1048n, 6820n,  1998n, 10882n,
+          14876n,  2024n,  2691n,  3931n, 6110n, 13792n,  1012n,
+            102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 85 ],
+        location: 'cpu',
+        data: BigInt64Array(85) [
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 85 ],
+        location: 'cpu',
+        data: BigInt64Array(85) [
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 58 ],
+        location: 'cpu',
+        data: BigInt64Array(58) [
+            101n,  3671n,  3989n, 22933n, 2015n,  7251n,
+           2000n,  5547n,  2417n, 18426n, 9407n,  1998n,
+          10651n,  2019n,  9626n, 11983n, 1012n,  2034n,
+           3671n,  2433n,  5942n,  9593n, 5300n,  1012n,
+           2117n,  3671n,  2433n, 20362n, 7704n, 24394n,
+           2006n,  1037n, 12490n,  3145n, 1012n,  2353n,
+           3671n,  2433n, 20362n,  6671n, 3512n, 24394n,
+           1012n,  4647n,  2078n,  2546n, 5942n,  2296n,
+          28283n, 22311n,  3372n,  2000n, 2022n,  1037n,
+           4018n,  3145n,  1012n,   102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 58 ],
+        location: 'cpu',
+        data: BigInt64Array(58) [
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 58 ],
+        location: 'cpu',
+        data: BigInt64Array(58) [
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 70 ],
+        location: 'cpu',
+        data: BigInt64Array(70) [
+            101n,  1037n, 12598n,  2003n,  1037n, 11177n,  3131n,
+           1997n,  2147n,  1012n,  5648n,  4832n,  2005n,  9593n,
+           3012n,  1010n, 18700n,  1010n, 12477n,  1998n,  4241n,
+           2527n,  8553n,  1012n,  2048n,  1011n,  4403n, 14889n,
+          21586n,  4736n,  7642n, 21335n,  8553n,  1012n, 16483n,
+          11817n,  2064n,  2757n,  7878n,  2043n,  2169n, 18074n,
+           2005n,  1037n,  5843n,  2218n,  2011n,  1996n,  2060n,
+           1025n,  1996n, 16962n,  5244n, 11487n,  2015n,  2023n,
+           2007n,  1037n,  3524n,  1011n,  2005n, 10629n,  1998n,
+          11113n, 11589n,  2015n,  2028n, 12598n,  1012n,   102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 70 ],
+        location: 'cpu',
+        data: BigInt64Array(70) [
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n, 1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 70 ],
+        location: 'cpu',
+        data: BigInt64Array(70) [
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n, 0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 20 ],
+        location: 'cpu',
+        data: BigInt64Array(20) [
+           101n, 2797n, 1024n, 2757n,
+          7878n, 3403n, 5091n, 6194n,
+          5881n, 7692n, 8206n, 3524n,
+          1516n, 7460n, 2000n, 5310n,
+          1038n, 2069n, 1012n,  102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 20 ],
+        location: 'cpu',
+        data: BigInt64Array(20) [
+          1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n, 1n, 1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 20 ],
+        location: 'cpu',
+        data: BigInt64Array(20) [
+          0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n, 0n, 0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at ChunkIndexer.indexNote (services/search/chunkIndexer.js:54:46)
+      at buildTestDeps (tests/helpers/buildTestDeps.js:38:7)
+      at Object.<anonymous> (tests/ai/realModel.test.js:18:10)
+
+  console.error
+    An error occurred during model execution: "TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }".
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:460:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at Object.<anonymous> (tests/ai/realModel.test.js:39:19)
+
+  console.error
+    Inputs given to model: {
+      input_ids: {
+        type: 'int64',
+        dims: [ 1, 9 ],
+        location: 'cpu',
+        data: BigInt64Array(9) [
+           101n, 2339n, 2079n,
+          6194n, 2131n, 5881n,
+          3403n, 5091n,  102n
+        ]
+      },
+      attention_mask: {
+        type: 'int64',
+        dims: [ 1, 9 ],
+        location: 'cpu',
+        data: BigInt64Array(9) [
+          1n, 1n, 1n, 1n, 1n,
+          1n, 1n, 1n, 1n
+        ]
+      },
+      token_type_ids: {
+        type: 'int64',
+        dims: [ 1, 9 ],
+        location: 'cpu',
+        data: BigInt64Array(9) [
+          0n, 0n, 0n, 0n, 0n,
+          0n, 0n, 0n, 0n
+        ]
+      }
+    }
+
+      at sessionRun (webpack:/@huggingface/transformers/src/models.js:461:1)
+      at Function.encoderForward [as _forward] (webpack:/@huggingface/transformers/src/models.js:593:1)
+      at Function.forward (webpack:/@huggingface/transformers/src/models.js:1310:1)
+      at Function._call (webpack:/@huggingface/transformers/src/models.js:1299:1)
+      at Function._call (webpack:/@huggingface/transformers/src/pipelines.js:1319:1)
+      at LocalMiniLMAdapter.embed (services/embeddings/localMiniLMAdapter.js:41:22)
+      at Object.<anonymous> (tests/ai/realModel.test.js:39:19)
+
+FAIL tests/ai/realModel.test.js
+  ● precondition: every note with text was embedded by the real model
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 6
+    Received length: 0
+    Received array:  []
+
+      22 | test('precondition: every note with text was embedded by the real model', () => {
+      23 |   const statuses = [...deps.repository.notes.values()].map((n) => n.indexStatus);
+    > 24 |   expect(statuses.filter((s) => s === 'indexed')).toHaveLength(6);
+         |                                                   ^
+      25 |   expect(deps.sink.filter((e) => e.event === 'index_error')).toEqual([]);
+      26 | });
+      27 |
+
+      at Object.toHaveLength (tests/ai/realModel.test.js:24:51)
+
+  ● TC-26 consistency across 10 repeated runs (same input, same settings)
+
+    TypeError: A float32 tensor's data must be type of function Float32Array() { [native code] }
+
+      at new Tensor (node_modules/onnxruntime-common/lib/tensor-impl.ts:272:19)
+      at Immediate.<anonymous> (node_modules/onnxruntime-node/lib/backend.ts:48:42)
+
+  ● TC-27 sensitivity to small input changes (spelling, spacing, case, word order)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |   }
+      69 |   report.TC27 = { baseTop1: baseTop, variants: outcome };
+    > 70 |   expect(Object.values(outcome).every((o) => o.semanticUsed)).toBe(true);
+         |                                                               ^
+      71 |   // Acceptance rule: spacing and case must not change anything; others are recorded.
+      72 |   expect(outcome.spacing.sameTop1).toBe(true);
+      73 |   expect(outcome.upper.sameTop1).toBe(true);
+
+      at Object.toBe (tests/ai/realModel.test.js:70:63)
+
+  ● TC-28 boundary and rare inputs with the real model -> result or review, never a crash
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      93 |     };
+      94 |     expect(Array.isArray(out.results)).toBe(true);
+    > 95 |     expect(out.semanticUsed).toBe(true);
+         |                              ^
+      96 |   }
+      97 |   report.TC28 = outcome;
+      98 |   // An unrelated topic must not produce a confident AI answer
+
+      at Object.toBe (tests/ai/realModel.test.js:95:30)
+
+  ● Paraphrase without shared words is found by meaning (the reason the AI exists)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |   report.paraphrase = out.results.concat(out.needsReview).map((r) => ({ noteId: r.noteId, matchType: r.matchType, confidence: r.confidence, meaning: r.meaningScore && Number(r.meaningScore.toFixed(3)) }));
+      105 |   const ids = report.paraphrase.map((r) => r.noteId);
+    > 106 |   expect(out.semanticUsed).toBe(true);
+          |                            ^
+      107 |   expect(ids).toContain('64d000000000000000000001');
+      108 | });
+      109 |
+
+      at Object.toBe (tests/ai/realModel.test.js:106:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 5 total
+Snapshots:   0 total
+Time:        1.188 s
+Ran all test suites matching tests/ai.

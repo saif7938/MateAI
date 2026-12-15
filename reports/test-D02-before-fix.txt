@@ -1,0 +1,92 @@
+FAIL tests/ai/realModel.test.js
+  ● precondition: every note with text was embedded by the real model
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 6
+    Received length: 0
+    Received array:  []
+
+      22 | test('precondition: every note with text was embedded by the real model', () => {
+      23 |   const statuses = [...deps.repository.notes.values()].map((n) => n.indexStatus);
+    > 24 |   expect(statuses.filter((s) => s === 'indexed')).toHaveLength(6);
+         |                                                   ^
+      25 |   expect(deps.sink.filter((e) => e.event === 'index_error')).toEqual([]);
+      26 | });
+      27 |
+
+      at Object.toHaveLength (tests/ai/realModel.test.js:24:51)
+
+  ● TC-26 consistency across 10 repeated runs (same input, same settings)
+
+    TypeError: A dynamic import callback was invoked without --experimental-vm-modules
+
+      12 |   if (!pipelinePromise) {
+      13 |     pipelinePromise = (async () => {
+    > 14 |       const { pipeline, env } = await import('@huggingface/transformers');
+         |                                 ^
+      15 |       env.allowRemoteModels = false;
+      16 |       env.allowLocalModels = true;
+      17 |       env.localModelPath = modelDir;
+
+      at services/embeddings/localMiniLMAdapter.js:14:33
+      at loadPipeline (services/embeddings/localMiniLMAdapter.js:19:6)
+      at LocalMiniLMAdapter.loadPipeline [as embed] (services/embeddings/localMiniLMAdapter.js:36:29)
+      at Object.embed (tests/ai/realModel.test.js:39:34)
+
+  ● TC-27 sensitivity to small input changes (spelling, spacing, case, word order)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |   }
+      69 |   report.TC27 = { baseTop1: baseTop, variants: outcome };
+    > 70 |   expect(Object.values(outcome).every((o) => o.semanticUsed)).toBe(true);
+         |                                                               ^
+      71 |   // Acceptance rule: spacing and case must not change anything; others are recorded.
+      72 |   expect(outcome.spacing.sameTop1).toBe(true);
+      73 |   expect(outcome.upper.sameTop1).toBe(true);
+
+      at Object.toBe (tests/ai/realModel.test.js:70:63)
+
+  ● TC-28 boundary and rare inputs with the real model -> result or review, never a crash
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      93 |     };
+      94 |     expect(Array.isArray(out.results)).toBe(true);
+    > 95 |     expect(out.semanticUsed).toBe(true);
+         |                              ^
+      96 |   }
+      97 |   report.TC28 = outcome;
+      98 |   // An unrelated topic must not produce a confident AI answer
+
+      at Object.toBe (tests/ai/realModel.test.js:95:30)
+
+  ● Paraphrase without shared words is found by meaning (the reason the AI exists)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      104 |   report.paraphrase = out.results.concat(out.needsReview).map((r) => ({ noteId: r.noteId, matchType: r.matchType, confidence: r.confidence, meaning: r.meaningScore && Number(r.meaningScore.toFixed(3)) }));
+      105 |   const ids = report.paraphrase.map((r) => r.noteId);
+    > 106 |   expect(out.semanticUsed).toBe(true);
+          |                            ^
+      107 |   expect(ids).toContain('64d000000000000000000001');
+      108 | });
+      109 |
+
+      at Object.toBe (tests/ai/realModel.test.js:106:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 5 total
+Snapshots:   0 total
+Time:        0.351 s, estimated 1 s
+Ran all test suites matching tests/ai.

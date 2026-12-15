@@ -9,7 +9,7 @@
     "check": "node scripts/check-syntax.js",
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
-    "test:ai": "jest --runInBand --testPathPatterns tests/ai --testPathIgnorePatterns /node_modules/",
+    "test:ai": "node --test --test-reporter=spec tests/ai/realModel.test.js",
     "lint": "eslint .",
     "format:check": "prettier --check \"services/search/**/*.js\" \"services/embeddings/**/*.js\" \"data/**/*.js\" \"config/search.config.js\" \"controllers/search.controller.js\" \"tests/**/*.js\" \"scripts/eval/**/*.js\"",
     "demo": "node scripts/demo-search.js",

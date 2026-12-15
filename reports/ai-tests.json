@@ -1,0 +1,105 @@
+{
+  "TC26": {
+    "runs": 10,
+    "distinctRankings": 1,
+    "maxAbsVectorDifference": 0
+  },
+  "TC27": {
+    "baseTop1": "64d000000000000000000001",
+    "variants": {
+      "typo": {
+        "top1": "64d000000000000000000002",
+        "sameTop1": false,
+        "top1Match": "both",
+        "top1Meaning": 0.42,
+        "semanticUsed": true
+      },
+      "spacing": {
+        "top1": "64d000000000000000000001",
+        "sameTop1": true,
+        "top1Match": "both",
+        "top1Meaning": 0.423,
+        "semanticUsed": true
+      },
+      "upper": {
+        "top1": "64d000000000000000000001",
+        "sameTop1": true,
+        "top1Match": "both",
+        "top1Meaning": 0.423,
+        "semanticUsed": true
+      },
+      "order": {
+        "top1": "64d000000000000000000001",
+        "sameTop1": true,
+        "top1Match": "both",
+        "top1Meaning": 0.438,
+        "semanticUsed": true
+      },
+      "synonym": {
+        "top1": "64d000000000000000000001",
+        "sameTop1": true,
+        "top1Match": "both",
+        "top1Meaning": 0.339,
+        "semanticUsed": true
+      }
+    }
+  },
+  "TC28": {
+    "oneChar": {
+      "results": 0,
+      "review": 0,
+      "top": null,
+      "degradedReason": null
+    },
+    "max300": {
+      "results": 2,
+      "review": 0,
+      "top": "both/high",
+      "degradedReason": null
+    },
+    "urdu": {
+      "results": 0,
+      "review": 0,
+      "top": null,
+      "degradedReason": null
+    },
+    "codeLike": {
+      "results": 0,
+      "review": 1,
+      "top": null,
+      "degradedReason": null
+    },
+    "numbersOnly": {
+      "results": 0,
+      "review": 0,
+      "top": null,
+      "degradedReason": null
+    },
+    "rareTopic": {
+      "results": 0,
+      "review": 0,
+      "top": null,
+      "degradedReason": null
+    }
+  },
+  "paraphrase": [
+    {
+      "noteId": "64d000000000000000000001",
+      "matchType": "both",
+      "confidence": "medium",
+      "meaning": 0.357
+    },
+    {
+      "noteId": "64d000000000000000000005",
+      "matchType": "keyword",
+      "confidence": "rule",
+      "meaning": null
+    },
+    {
+      "noteId": "64d000000000000000000003",
+      "matchType": "meaning",
+      "confidence": "low",
+      "meaning": 0.307
+    }
+  ]
+}

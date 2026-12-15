@@ -1,0 +1,13 @@
+✔ precondition: every note with text was embedded by the real model (451.515561ms)
+✔ TC-26 consistency across 10 repeated runs (same input, same settings) (91.906779ms)
+✔ TC-27 sensitivity to small input changes (spelling, spacing, case, word order) (27.83268ms)
+✔ TC-28 boundary and rare inputs with the real model -> result or review, never a crash (31.554285ms)
+✔ Paraphrase without shared words is found by meaning (the reason the AI exists) (4.948311ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 853.863244

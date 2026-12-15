@@ -1,0 +1,23 @@
+FAIL tests/ai/realModel.test.js
+  ● TC-26 consistency across 10 repeated runs (same input, same settings)
+
+    TypeError: A dynamic import callback was invoked without --experimental-vm-modules
+
+      12 |   if (!pipelinePromise) {
+      13 |     pipelinePromise = (async () => {
+    > 14 |       const { pipeline, env } = await import('@huggingface/transformers');
+         |                                 ^
+      15 |       env.allowRemoteModels = false;
+      16 |       env.allowLocalModels = true;
+      17 |       env.localModelPath = modelDir;
+
+      at services/embeddings/localMiniLMAdapter.js:14:33
+      at loadPipeline (services/embeddings/localMiniLMAdapter.js:19:6)
+      at LocalMiniLMAdapter.loadPipeline [as embed] (services/embeddings/localMiniLMAdapter.js:36:29)
+      at Object.embed (tests/ai/realModel.test.js:32:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        0.585 s
+Ran all test suites matching tests/ai.
