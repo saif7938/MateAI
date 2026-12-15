@@ -147,7 +147,8 @@ class SearchService {
           degradedReason = 'rule_violation';
           this.breaker.recordFailure();
         } else {
-          semanticHits = semantic.hits;
+          // D-01 fix: a vector-search candidate below the score floor is not a meaning match
+          semanticHits = semantic.hits.filter((hit) => hit.score >= this.config.scoreFloor);
           this.breaker.recordSuccess();
         }
       } catch (err) {

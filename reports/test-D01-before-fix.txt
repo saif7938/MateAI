@@ -1,0 +1,54 @@
+FAIL tests/integration/searchService.test.js
+  ● Regression tests for defects found in Assignment 3 › D-01 a keyword hit whose meaning score is below the floor is NOT labelled "both/high"
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "confidence": "rule",
+    -   "matchType": "keyword",
+    +   "confidence": "high",
+    +   "matchType": "both",
+      }
+
+      146 |     const out = await search(deps, 'processes');
+      147 |     expect(out.results).toHaveLength(1);
+    > 148 |     expect(out.results[0]).toMatchObject({ matchType: 'keyword', confidence: 'rule' });
+          |                            ^
+      149 |   });
+      150 |
+      151 |   test('D-01 keyword + weak-but-valid meaning (between floor and review threshold) is "both/medium"', async () => {
+
+      at Object.toMatchObject (tests/integration/searchService.test.js:148:28)
+
+  ● Regression tests for defects found in Assignment 3 › D-01 keyword + weak-but-valid meaning (between floor and review threshold) is "both/medium"
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "confidence": "medium",
+    +   "confidence": "high",
+        "matchType": "both",
+      }
+
+      155 |     ]);
+      156 |     const out = await search(deps, 'processes');
+    > 157 |     expect(out.results[0]).toMatchObject({ matchType: 'both', confidence: 'medium' });
+          |                            ^
+      158 |   });
+      159 | });
+      160 |
+
+      at Object.toMatchObject (tests/integration/searchService.test.js:157:28)
+
+
+Test Suites: 1 failed, 4 skipped, 1 of 5 total
+Tests:       2 failed, 58 skipped, 60 total
+Snapshots:   0 total
+Time:        0.954 s, estimated 2 s
+Ran all test suites with tests matching "D-01".

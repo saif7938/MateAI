@@ -137,6 +137,27 @@ describe('Group B/C/D – integration', () => {
   });
 });
 
+describe('Regression tests for defects found in Assignment 3', () => {
+  test('D-01 a keyword hit whose meaning score is below the floor is NOT labelled "both/high"', async () => {
+    const { deps, note } = await scriptedDeps(0.2); // cosine 0.2 < floor 0.30
+    await deps.repository.replaceChunks(note.id, [
+      { chunkId: `${note.id}:0`, noteId: note.id, userId: USER_A, subjectId: note.subjectId, title: 'Hidden', text: 'processes swapping pages', embedding: unit(0), modelVersion: 'scripted:64' }
+    ]);
+    const out = await search(deps, 'processes');
+    expect(out.results).toHaveLength(1);
+    expect(out.results[0]).toMatchObject({ matchType: 'keyword', confidence: 'rule' });
+  });
+
+  test('D-01 keyword + weak-but-valid meaning (between floor and review threshold) is "both/medium"', async () => {
+    const { deps, note } = await scriptedDeps(0.35);
+    await deps.repository.replaceChunks(note.id, [
+      { chunkId: `${note.id}:0`, noteId: note.id, userId: USER_A, subjectId: note.subjectId, title: 'Hidden', text: 'processes swapping pages', embedding: unit(0), modelVersion: 'scripted:64' }
+    ]);
+    const out = await search(deps, 'processes');
+    expect(out.results[0]).toMatchObject({ matchType: 'both', confidence: 'medium' });
+  });
+});
+
 describe('Group E – failure injection', () => {
   test('TC-20 model/API unavailable -> keyword fallback, logged, system usable; circuit opens after 3 failures', async () => {
     const provider = new MockEmbeddingAdapter({ behaviour: 'error' });

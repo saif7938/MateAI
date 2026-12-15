@@ -3,8 +3,10 @@
  * label (Assignment 2, Section 4.2). These rules are deterministic and stay
  * outside the AI component.
  *
- *  keyword + meaning            -> matchType 'both',    confidence 'high'
+ *  keyword + meaning, s >= review -> matchType 'both',  confidence 'high'
+ *  keyword + meaning, s <  review -> matchType 'both',  confidence 'medium'
  *  keyword only                 -> matchType 'keyword', confidence 'rule'
+ *  (meaning candidates below the floor are removed before fusion – fix for defect D-01)
  *  meaning only, s >= high      -> 'meaning', 'high'
  *  meaning only, s >= review    -> 'meaning', 'medium'   (threshold value itself counts as medium)
  *  meaning only, s >= floor     -> 'meaning', 'low'      -> human review list, not the main list
@@ -14,7 +16,9 @@ const classify = (hit, { scoreFloor, reviewThreshold, highThreshold }) => {
   const hasKeyword = hit.keywordScore !== null && hit.keywordScore !== undefined;
   const hasMeaning = hit.meaningScore !== null && hit.meaningScore !== undefined;
 
-  if (hasKeyword && hasMeaning) return { matchType: 'both', confidence: 'high', route: 'main' };
+  if (hasKeyword && hasMeaning) {
+    return { matchType: 'both', confidence: hit.meaningScore >= reviewThreshold ? 'high' : 'medium', route: 'main' };
+  }
   if (hasKeyword) return { matchType: 'keyword', confidence: 'rule', route: 'main' };
   if (!hasMeaning) return { matchType: 'none', confidence: 'none', route: 'drop' };
 
