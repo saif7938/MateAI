@@ -325,6 +325,30 @@ describe('Group F/G – AI-specific behaviour (mock) and load', () => {
     expect(out.results[0]).toMatchObject({ noteId: '64d000000000000000000006', matchType: 'keyword' });
   });
 
+  test('embedding job fails at upload -> note marked failed, still found by keyword, error logged', async () => {
+    const deps = await buildTestDeps({ indexWith: new MockEmbeddingAdapter({ behaviour: 'error' }) });
+    const statuses = [...deps.repository.notes.values()].map((n) => n.indexStatus);
+    expect(statuses.filter((x) => x === 'failed')).toHaveLength(7);
+    expect(deps.sink.filter((e) => e.event === 'index_error')).toHaveLength(6);
+    const out = await search(deps, 'deadlock');
+    expect(out).toMatchObject({ semanticUsed: false, degradedReason: 'no_vectors' });
+    expect(out.results[0].noteId).toBe('64d000000000000000000001');
+  });
+
+  test('provider factory builds each configured adapter and rejects unknown names', () => {
+    const { createEmbeddingProvider } = require('../../services/embeddings/providerFactory');
+    const { readSearchConfig } = require('../../config/search.config');
+    expect(createEmbeddingProvider(readSearchConfig({ EMBEDDING_PROVIDER: 'local' })).modelVersion).toBe(
+      'all-MiniLM-L6-v2:384'
+    );
+    expect(createEmbeddingProvider(readSearchConfig({ EMBEDDING_PROVIDER: 'gemini' })).host).toBe(
+      'generativelanguage.googleapis.com'
+    );
+    expect(() => createEmbeddingProvider(readSearchConfig({ EMBEDDING_PROVIDER: 'openai' }))).toThrow(
+      'Unknown EMBEDDING_PROVIDER'
+    );
+  });
+
   test('user opt-out and keyword mode never call the AI', async () => {
     const provider = new MockEmbeddingAdapter();
     const deps = await buildTestDeps({ provider });
