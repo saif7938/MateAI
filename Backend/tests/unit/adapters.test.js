@@ -51,7 +51,7 @@ describe('Group C – AI adapter', () => {
     });
 
     test('sends the key in a header, not the URL, and parses vectors', async () => {
-      process.env.GEMINI_API_KEY = 'test-key-not-real';
+      process.env.GEMINI_API_KEY = 'test-key-not-real'; // pragma: allowlist secret (fake test value / public checksum)
       const fetchImpl = jest.fn(async () => ({
         ok: true,
         status: 200,
@@ -70,7 +70,7 @@ describe('Group C – AI adapter', () => {
     });
 
     test('TC-25 (unit) invalid credentials raise AI_AUTH_FAILED without echoing the key', async () => {
-      process.env.GEMINI_API_KEY = 'wrong-key-123';
+      process.env.GEMINI_API_KEY = 'wrong-key-123'; // pragma: allowlist secret (fake test value / public checksum)
       const fetchImpl = jest.fn(async () => ({ ok: false, status: 403, json: async () => ({}) }));
       const adapter = new GeminiEmbeddingAdapter({
         baseUrl: 'https://generativelanguage.googleapis.com/v1beta',

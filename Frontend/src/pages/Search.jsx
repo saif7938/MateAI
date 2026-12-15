@@ -4,6 +4,7 @@ import EmptyState from '../components/EmptyState';
 import Loader from '../components/Loader';
 import { ConfirmModal } from '../components/Modal';
 import { api } from '../services/api';
+import '../styles/search-ai.css';
 
 const typeOptions = [
   ['all', 'Everything'],
@@ -28,8 +29,10 @@ export default function Search() {
   const [filters, setFilters] = useState({
     q: params.get('q') || '',
     subjectId: params.get('subjectId') || '',
-    type: params.get('type') || 'all'
+    type: params.get('type') || 'all',
+    mode: params.get('mode') || 'smart'
   });
+  const [feedback, setFeedback] = useState({});
   const [results, setResults] = useState(null);
   const [hasSearched, setHasSearched] = useState(Boolean(params.get('q') || params.get('subjectId')));
   const [deleteNote, setDeleteNote] = useState(null);
@@ -70,9 +73,11 @@ export default function Search() {
       if (q) query.set('q', q);
       if (nextFilters.subjectId) query.set('subjectId', nextFilters.subjectId);
       if (nextFilters.type && nextFilters.type !== 'all') query.set('type', nextFilters.type);
+      if (nextFilters.mode === 'keyword') query.set('mode', 'keyword');
 
       const data = await api.get(`/search?${query.toString()}`);
       setResults(data);
+      setFeedback({});
       setHasSearched(true);
       if (syncParams) setParams(query);
     } catch (err) {
@@ -88,7 +93,7 @@ export default function Search() {
   };
 
   const clearSearch = () => {
-    const next = { q: '', subjectId: '', type: 'all' };
+    const next = { q: '', subjectId: '', type: 'all', mode: filters.mode };
     setFilters(next);
     setResults(null);
     setHasSearched(false);
@@ -110,6 +115,16 @@ export default function Search() {
       setError(err.message);
     } finally {
       setDeleting(false);
+    }
+  };
+
+  // Assignment 3: student's verdict on an AI result is stored as SearchFeedback (human review)
+  const sendFeedback = async (item, verdict) => {
+    try {
+      await api.post('/search/feedback', { searchId: results.searchId, noteId: item.id, verdict });
+      setFeedback((prev) => ({ ...prev, [item.id]: verdict }));
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -159,6 +174,15 @@ export default function Search() {
           ))}
         </select>
 
+        <select
+          aria-label="Search mode"
+          value={filters.mode}
+          onChange={(e) => setFilters({ ...filters, mode: e.target.value })}
+        >
+          <option value="smart">Smart (keyword + meaning)</option>
+          <option value="keyword">Keyword only</option>
+        </select>
+
         <button className="btn btn-primary" type="button" onClick={handleSearch} disabled={searching}>
           {searching ? 'Searching...' : 'Search'}
         </button>
@@ -181,6 +205,20 @@ export default function Search() {
 
           {searching && <Loader label="Searching workspace..." />}
 
+          {!searching && results?.degraded && (
+            <div className="ai-fallback-banner" role="status">
+              <strong>Fallback mode:</strong> {results.notice} You can keep working as usual.
+            </div>
+          )}
+
+          {!searching && results?.engine === 'hybrid' && (
+            <div className="ai-legend" aria-label="Result labels">
+              <span className="match-chip match-keyword">Keyword match</span> rule-based
+              <span className="match-chip match-meaning">✦ Meaning match</span> AI
+              <span className="match-chip match-both">Keyword + meaning</span> both
+            </div>
+          )}
+
           {!searching && totalCount > 0 ? (
             <div className="workspace-search-results">
               {groups.map(([key, label]) => {
@@ -201,6 +239,8 @@ export default function Search() {
                           key={`${key}-${item.id}-${item.deckId || ''}`}
                           item={item}
                           onDeleteNote={key === 'notes' ? () => setDeleteNote(item) : null}
+                          verdict={feedback[item.id]}
+                          onNotHelpful={item.aiGenerated ? () => sendFeedback(item, 'not_related') : null}
                         />
                       ))}
                     </div>
@@ -210,7 +250,38 @@ export default function Search() {
             </div>
           ) : null}
 
-          {!searching && totalCount === 0 && (
+          {!searching && results?.needsReview?.length > 0 && (
+            <section className="ai-review-panel" aria-label="Possible matches">
+              <h3>Possible matches – please check</h3>
+              <p>These notes may be related by meaning, but the match is not certain. They are not in the main list until you confirm them.</p>
+              {results.needsReview.map((item) => (
+                <article className="ai-review-card" key={`review-${item.id}`}>
+                  <div>
+                    <span className="match-chip match-meaning">✦ Meaning match</span>
+                    <span className="confidence-label">Match strength: {item.confidence}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.excerpt}</p>
+                  </div>
+                  {feedback[item.id] ? (
+                    <span className="feedback-saved">
+                      {feedback[item.id] === 'confirmed_low_confidence' ? 'Confirmed – thank you' : 'Marked as not related'}
+                    </span>
+                  ) : (
+                    <div className="ai-review-actions">
+                      <button className="btn btn-primary" type="button" onClick={() => sendFeedback(item, 'confirmed_low_confidence')}>
+                        Yes, relevant
+                      </button>
+                      <button className="btn btn-ghost" type="button" onClick={() => sendFeedback(item, 'rejected_low_confidence')}>
+                        Not related
+                      </button>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </section>
+          )}
+
+          {!searching && totalCount === 0 && !results?.needsReview?.length && (
             <EmptyState title="No results found." message="Try another keyword, type, or subject filter." />
           )}
         </section>
@@ -235,7 +306,7 @@ export default function Search() {
   );
 }
 
-function SearchResultCard({ item, onDeleteNote }) {
+function SearchResultCard({ item, onDeleteNote, verdict, onNotHelpful }) {
   const created = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'Recently';
   const typeLabel = item.type || 'result';
 
@@ -251,6 +322,15 @@ function SearchResultCard({ item, onDeleteNote }) {
         <p>{item.excerpt || item.subjectName || 'Workspace result'}</p>
 
         <div className="file-result-meta">
+          {item.matchType && (
+            <span className={`match-chip match-${item.matchType}`}>
+              {item.matchType === 'meaning' ? '✦ ' : ''}
+              {item.matchLabel}
+            </span>
+          )}
+          {item.matchType && item.matchType !== 'keyword' && (
+            <span className="confidence-label">Match strength: {item.confidence}</span>
+          )}
           <span>{item.subjectName || typeLabel}</span>
           <span>{created}</span>
         </div>
@@ -270,6 +350,13 @@ function SearchResultCard({ item, onDeleteNote }) {
             Download
           </button>
         )}
+
+        {onNotHelpful && !verdict && (
+          <button className="btn btn-ghost" type="button" onClick={onNotHelpful}>
+            Not helpful
+          </button>
+        )}
+        {verdict && <span className="feedback-saved">Feedback saved</span>}
 
         {onDeleteNote && (
           <button className="btn btn-danger-search" type="button" onClick={onDeleteNote}>

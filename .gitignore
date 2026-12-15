@@ -36,3 +36,5 @@ npm-debug.log*
 .vscode/
 .idea/
 eval-data/*.json
+reports/eval/*-per-query.csv
+reports/eval/sweep/*-results.json

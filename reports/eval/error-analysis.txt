@@ -1,0 +1,65 @@
+{
+ "n": 10570,
+ "bm25MRR": 0.8291809424799574,
+ "oracleMaxBm25Dense": 0.9022661542808155,
+ "oracleGain": 0.07308521180085803,
+ "denseTop1Errors": 3967,
+ "denseErrorCategories": [
+  [
+   "same-article neighbour (topic match, wrong passage)",
+   2167
+  ],
+  [
+   "number/date/exact value",
+   1011
+  ],
+  [
+   "rare name or term matched to a different article",
+   691
+  ],
+  [
+   "answer beyond model input limit (truncation)",
+   98
+  ]
+ ],
+ "hybridRegressions": 1028,
+ "hybridRegressionCategories": [
+  [
+   "same-article neighbour (topic match, wrong passage)",
+   574
+  ],
+  [
+   "number/date/exact value",
+   245
+  ],
+  [
+   "rare name or term matched to a different article",
+   169
+  ],
+  [
+   "answer beyond model input limit (truncation)",
+   40
+  ]
+ ],
+ "hybridGains": 700
+}
+
+## number/date/exact value
+ - Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.4477 0.5679 | ranks 1 11 3 | ansPos 107 / 120
+ - How many total touchdowns did Cam Newton score? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.6267 0.6616 | ranks 1 5 3 | ansPos 45 / 205
+ - How many points did the Panthers defense surrender? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.5336 0.681 | ranks 1 10 3 | ansPos 6 / 195
+
+## same-article neighbour (topic match, wrong passage)
+ - Which Carolina Panthers player was named Most Valuable Player? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.4658 0.6306 | ranks 1 8 3 | ansPos 12 / 106
+ - Whic Carolina Panthers running back was waived? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.562 0.5875 | ranks 1 2 2 | ansPos 5 / 149
+ - Which Carolina Panthers wide receiver suffered a torn ACL before the season began? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.5749 0.6424 | ranks 1 4 2 | ansPos 12 / 149
+
+## rare name or term matched to a different article
+ - What team did Justin Tucker play for? | gold: Super_Bowl_50 | dense top1: Apollo_program | cos 0.3391 0.3798 | ranks 1 3 2 | ansPos 53 / 152
+ - In what city is the Moscone Center located? | gold: Super_Bowl_50 | dense top1: Newcastle_upon_Tyne | cos 0.2834 0.4436 | ranks 1 9 3 | ansPos 11 / 109
+ - At what university is Bellomy Field located? | gold: Super_Bowl_50 | dense top1: Harvard_University | cos 0.2214 0.432 | ranks 1 None 9 | ansPos 31 / 83
+
+## answer beyond model input limit (truncation)
+ - Who did the Broncos play in the last week of the regular season? | gold: Super_Bowl_50 | dense top1: Super_Bowl_50 | cos 0.4359 0.5511 | ranks 1 14 3 | ansPos 234 / 337
+ - When did Dyrrachium  fall to the Normans? | gold: Normans | dense top1: Normans | cos 0.3285 0.6432 | ranks 1 None 20 | ansPos 207 / 279
+ - What website are teachers using to sell their lesson plans? | gold: Teacher | dense top1: Teacher | cos 0.2588 0.4873 | ranks 1 None 7 | ansPos 321 / 322

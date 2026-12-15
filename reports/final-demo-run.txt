@@ -1,0 +1,97 @@
+[index] Deadlocks – Lecture 7            -> indexed (1 chunk)
+[index] CPU Scheduling                   -> indexed (1 chunk)
+[index] Virtual Memory and Paging        -> indexed (1 chunk)
+[index] Normalization                    -> indexed (1 chunk)
+[index] Transactions and ACID            -> indexed (1 chunk)
+[index] Scanned whiteboard photo         -> keyword_only (1 chunk)
+[index] User B private deadlock notes    -> indexed (1 chunk)
+[index] done in 450 ms with all-MiniLM-L6-v2:384
+[0mGET /api/v1/search?q=why+do+processes+get+stuck+waiting+forever&type=notes [32m200[0m 43.947 ms - 1869[0m
+
+> GET /api/v1/search?q=why do processes get stuck waiting forever&type=notes  ->  HTTP 200 in 82 ms
+{
+  "engine": "hybrid",
+  "searchId": "1d8d8c8a-bd44-401c-89b3-84246e528aa9",
+  "semanticUsed": true,
+  "degraded": false,
+  "degradedReason": null,
+  "totalCount": 3,
+  "notes": [
+    {
+      "title": "Deadlocks – Lecture 7",
+      "matchLabel": "Keyword + meaning",
+      "confidence": "medium",
+      "excerpt": "A deadlock is a situation in which a set of processes are blocked because each process is "
+    },
+    {
+      "title": "CPU Scheduling",
+      "matchLabel": "Keyword + meaning",
+      "confidence": "medium",
+      "excerpt": "... in priority scheduling; ageing raises the priority of processes that wait for a long t"
+    },
+    {
+      "title": "Virtual Memory and Paging",
+      "matchLabel": "Keyword match",
+      "confidence": "rule",
+      "excerpt": "... system spends more time swapping pages than executing processes. LRU and FIFO are comm"
+    }
+  ],
+  "needsReview": []
+}
+
+[log] last line of logs/demo-search.log:
+{
+  "ts": "2026-12-15T16:17:46.190Z",
+  "event": "search",
+  "requestId": "1d8d8c8a-bd44-401c-89b3-84246e528aa9",
+  "userId": "64b000000000000000000001",
+  "queryHash": "62d0d7fb1e4c93f31b8cb32d318e07e44421560cd6f0844a6e855c6a18cda28c",
+  "queryLength": 42,
+  "mode": "smart",
+  "semanticUsed": true,
+  "degraded": false,
+  "degradedReason": null,
+  "aiError": null,
+  "modelVersion": "all-MiniLM-L6-v2:384",
+  "latencyMs": 30,
+  "timings": {
+    "lexicalMs": 8,
+    "embedMs": 20,
+    "vectorMs": 0
+  },
+  "maskedFields": [],
+  "ruleViolations": 0,
+  "dropped": {
+    "foreign": 0,
+    "belowFloor": 0,
+    "duplicate": 0
+  },
+  "results": [
+    {
+      "noteId": "64d000000000000000000001",
+      "chunkId": "64d000000000000000000001:0",
+      "matchType": "both",
+      "confidence": "medium",
+      "meaningScore": 0.4235,
+      "keywordScore": 1.5432
+    },
+    {
+      "noteId": "64d000000000000000000002",
+      "chunkId": "64d000000000000000000002:0",
+      "matchType": "both",
+      "confidence": "medium",
+      "meaningScore": 0.4313,
+      "keywordScore": 1.5077
+    },
+    {
+      "noteId": "64d000000000000000000003",
+      "chunkId": "64d000000000000000000003:0",
+      "matchType": "keyword",
+      "confidence": "rule",
+      "meaningScore": null,
+      "keywordScore": 0.5799
+    }
+  ],
+  "reviewCount": 0,
+  "reviewNoteIds": []
+}

@@ -1,0 +1,23 @@
+/* Assignment 3 – AI-augmented search labels (design system from Assignment 2, Section 5.1) */
+.search-panel-pro.workspace-search-panel { grid-template-columns: minmax(220px, 1fr) 150px 140px 210px auto auto; }
+.match-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; border: 1px solid transparent; }
+.match-keyword { background: #e6faf7; color: #0f766e; border-color: #99e9dd; }   /* teal = rule-based */
+.match-meaning { background: #f1ecff; color: #5b3fc4; border-color: #cbbcf6; }   /* violet = AI only */
+.match-both { background: #eef2f7; color: #2b3e56; border-color: #cfd8e3; }       /* neutral = both */
+.confidence-label { font-size: 0.78rem; color: #475569; }
+.ai-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #64748b; font-size: 0.85rem; }
+.ai-legend .match-chip { margin-left: 8px; }
+.ai-fallback-banner { border: 1px solid #fcd34d; background: #fffbeb; color: #92400e; border-radius: 16px; padding: 12px 16px; }
+.ai-review-panel { border: 2px dashed #f59e0b; background: #fffdf5; border-radius: 20px; padding: 16px; display: grid; gap: 12px; }
+.ai-review-panel h3 { color: #b45309; margin: 0; }
+.ai-review-panel p { color: #64748b; margin: 0; }
+.ai-review-card { display: flex; justify-content: space-between; gap: 16px; background: #fff; border: 1px solid #fde7b0;
+  border-radius: 16px; padding: 12px 14px; }
+.ai-review-card h4 { margin: 6px 0 4px; }
+.ai-review-actions { display: flex; gap: 8px; align-items: center; }
+.feedback-saved { color: #0f766e; font-weight: 700; font-size: 0.85rem; align-self: center; }
+@media (max-width: 900px) {
+  .search-panel-pro.workspace-search-panel { grid-template-columns: 1fr; }
+  .ai-review-card { flex-direction: column; }
+}

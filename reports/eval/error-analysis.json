@@ -1,0 +1,259 @@
+{
+  "n": 10570,
+  "bm25MRR": 0.8291809424799574,
+  "oracleMaxBm25Dense": 0.9022661542808155,
+  "oracleGain": 0.07308521180085803,
+  "denseTop1Errors": 3967,
+  "denseErrorCategories": [
+    [
+      "same-article neighbour (topic match, wrong passage)",
+      2167
+    ],
+    [
+      "number/date/exact value",
+      1011
+    ],
+    [
+      "rare name or term matched to a different article",
+      691
+    ],
+    [
+      "answer beyond model input limit (truncation)",
+      98
+    ]
+  ],
+  "hybridRegressions": 1028,
+  "hybridRegressionCategories": [
+    [
+      "same-article neighbour (topic match, wrong passage)",
+      574
+    ],
+    [
+      "number/date/exact value",
+      245
+    ],
+    [
+      "rare name or term matched to a different article",
+      169
+    ],
+    [
+      "answer beyond model input limit (truncation)",
+      40
+    ]
+  ],
+  "hybridGains": 700,
+  "examples": {
+    "number/date/exact value": [
+      {
+        "qid": "56be572b3aeaaa14008c9052",
+        "question": "Who coached each Super Bowl 50 participant in their most recent Super Bowl appearance prior to Super Bowl 50?",
+        "answer": "John Fox",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "With Rivera having been a linebacker with the Chicago Bears in Super Bowl XX, and Kubiak replacing Elway at the end of the Broncos' defeats in Super Bowls XXI a",
+        "goldCos": 0.4477,
+        "top1Cos": 0.5679,
+        "rank_bm25": 1,
+        "rank_dense": 11,
+        "rank_hybrid": 3,
+        "overlap": 0.75,
+        "category": "number/date/exact value",
+        "answerWordPos": 107,
+        "goldWords": 120
+      },
+      {
+        "qid": "56beb3a03aeaaa14008c9248",
+        "question": "How many total touchdowns did Cam Newton score?",
+        "answer": "45",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "Manning finished the game 13 of 23 for 141 yards with one interception and zero touchdowns. Sanders was his top receiver with six receptions for 83 yards. Ander",
+        "goldCos": 0.6267,
+        "top1Cos": 0.6616,
+        "rank_bm25": 1,
+        "rank_dense": 5,
+        "rank_hybrid": 3,
+        "overlap": 0.667,
+        "category": "number/date/exact value",
+        "answerWordPos": 45,
+        "goldWords": 205
+      },
+      {
+        "qid": "56beb4343aeaaa14008c925b",
+        "question": "How many points did the Panthers defense surrender?",
+        "answer": "308",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "The Panthers seemed primed to score on their opening drive of the second half when Newton completed a 45-yard pass to Ted Ginn Jr. on the Denver 35-yard line on",
+        "goldCos": 0.5336,
+        "top1Cos": 0.681,
+        "rank_bm25": 1,
+        "rank_dense": 10,
+        "rank_hybrid": 3,
+        "overlap": 0.6,
+        "category": "number/date/exact value",
+        "answerWordPos": 6,
+        "goldWords": 195
+      }
+    ],
+    "same-article neighbour (topic match, wrong passage)": [
+      {
+        "qid": "56be4e1facb8001400a502f6",
+        "question": "Which Carolina Panthers player was named Most Valuable Player?",
+        "answer": "Cam Newton",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "Despite waiving longtime running back DeAngelo Williams and losing top wide receiver Kelvin Benjamin to a torn ACL in the preseason, the Carolina Panthers had t",
+        "goldCos": 0.4658,
+        "top1Cos": 0.6306,
+        "rank_bm25": 1,
+        "rank_dense": 8,
+        "rank_hybrid": 3,
+        "overlap": 0.8,
+        "category": "same-article neighbour (topic match, wrong passage)",
+        "answerWordPos": 12,
+        "goldWords": 106
+      },
+      {
+        "qid": "56be59683aeaaa14008c9058",
+        "question": "Whic Carolina Panthers running back was waived?",
+        "answer": "DeAngelo Williams",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "On Carolina's next possession fullback Mike Tolbert lost a fumble while being tackled by safety Darian Stewart, which linebacker Danny Trevathan recovered on th",
+        "goldCos": 0.562,
+        "top1Cos": 0.5875,
+        "rank_bm25": 1,
+        "rank_dense": 2,
+        "rank_hybrid": 2,
+        "overlap": 0.667,
+        "category": "same-article neighbour (topic match, wrong passage)",
+        "answerWordPos": 5,
+        "goldWords": 149
+      },
+      {
+        "qid": "56be59683aeaaa14008c9059",
+        "question": "Which Carolina Panthers wide receiver suffered a torn ACL before the season began?",
+        "answer": "Kelvin Benjamin",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "Carolina suffered a major setback when Thomas Davis, an 11-year veteran who had already overcome three ACL tears in his career, went down with a broken arm in t",
+        "goldCos": 0.5749,
+        "top1Cos": 0.6424,
+        "rank_bm25": 1,
+        "rank_dense": 4,
+        "rank_hybrid": 2,
+        "overlap": 0.7,
+        "category": "same-article neighbour (topic match, wrong passage)",
+        "answerWordPos": 12,
+        "goldWords": 149
+      }
+    ],
+    "rare name or term matched to a different article": [
+      {
+        "qid": "56beba103aeaaa14008c92e8",
+        "question": "What team did Justin Tucker play for?",
+        "answer": "Baltimore Ravens",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Apollo_program",
+        "denseTop1Excerpt": "Deke Slayton, the grounded Mercury astronaut who became Director of Flight Crew Operations for the Gemini and Apollo programs, selected the first Apollo crew in",
+        "goldCos": 0.3391,
+        "top1Cos": 0.3798,
+        "rank_bm25": 1,
+        "rank_dense": 3,
+        "rank_hybrid": 2,
+        "overlap": 0.5,
+        "category": "rare name or term matched to a different article",
+        "answerWordPos": 53,
+        "goldWords": 152
+      },
+      {
+        "qid": "56bebcbe3aeaaa14008c9326",
+        "question": "In what city is the Moscone Center located?",
+        "answer": "San Francisco",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Newcastle_upon_Tyne",
+        "denseTop1Excerpt": "Other shopping destinations in Newcastle include Grainger Street and the area around Grey's Monument, the relatively modern Eldon Garden and Monument Mall compl",
+        "goldCos": 0.2834,
+        "top1Cos": 0.4436,
+        "rank_bm25": 1,
+        "rank_dense": 9,
+        "rank_hybrid": 3,
+        "overlap": 0.75,
+        "category": "rare name or term matched to a different article",
+        "answerWordPos": 11,
+        "goldWords": 109
+      },
+      {
+        "qid": "56bebd713aeaaa14008c932f",
+        "question": "At what university is Bellomy Field located?",
+        "answer": "Santa Clara University",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Harvard_University",
+        "denseTop1Excerpt": "The University is organized into eleven separate academic units\u2014ten faculties and the Radcliffe Institute for Advanced Study\u2014with campuses throughout the Boston",
+        "goldCos": 0.2214,
+        "top1Cos": 0.432,
+        "rank_bm25": 1,
+        "rank_dense": null,
+        "rank_hybrid": 9,
+        "overlap": 0.75,
+        "category": "rare name or term matched to a different article",
+        "answerWordPos": 31,
+        "goldWords": 83
+      }
+    ],
+    "answer beyond model input limit (truncation)": [
+      {
+        "qid": "56beb4e43aeaaa14008c9268",
+        "question": "Who did the Broncos play in the last week of the regular season?",
+        "answer": "San Diego Chargers",
+        "goldArticle": "Super_Bowl_50",
+        "denseTop1Article": "Super_Bowl_50",
+        "denseTop1Excerpt": "The Broncos defeated the Pittsburgh Steelers in the divisional round, 23\u201316, by scoring 11 points in the final three minutes of the game. They then beat the def",
+        "goldCos": 0.4359,
+        "top1Cos": 0.5511,
+        "rank_bm25": 1,
+        "rank_dense": 14,
+        "rank_hybrid": 3,
+        "overlap": 0.667,
+        "category": "answer beyond model input limit (truncation)",
+        "answerWordPos": 234,
+        "goldWords": 337
+      },
+      {
+        "qid": "56de148dcffd8e1900b4b5bd",
+        "question": "When did Dyrrachium  fall to the Normans?",
+        "answer": "1082",
+        "goldArticle": "Normans",
+        "denseTop1Article": "Normans",
+        "denseTop1Excerpt": "The further decline of Byzantine state-of-affairs paved the road to a third attack in 1185, when a large Norman army invaded Dyrrachium, owing to the betrayal o",
+        "goldCos": 0.3285,
+        "top1Cos": 0.6432,
+        "rank_bm25": 1,
+        "rank_dense": null,
+        "rank_hybrid": 20,
+        "overlap": 0.667,
+        "category": "answer beyond model input limit (truncation)",
+        "answerWordPos": 207,
+        "goldWords": 279
+      },
+      {
+        "qid": "56e77a8700c9c71400d7718e",
+        "question": "What website are teachers using to sell their lesson plans?",
+        "answer": "TeachersPayTeachers.com",
+        "goldArticle": "Teacher",
+        "denseTop1Article": "Teacher",
+        "denseTop1Excerpt": "The objective is typically accomplished through either an informal or formal approach to learning, including a course of study and lesson plan that teaches skil",
+        "goldCos": 0.2588,
+        "top1Cos": 0.4873,
+        "rank_bm25": 1,
+        "rank_dense": null,
+        "rank_hybrid": 7,
+        "overlap": 0.5,
+        "category": "answer beyond model input limit (truncation)",
+        "answerWordPos": 321,
+        "goldWords": 322
+      }
+    ]
+  }
+}

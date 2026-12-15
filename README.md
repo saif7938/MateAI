@@ -1,5 +1,7 @@
 # Mate AI
 
+> **Assignment 3 (CSE325):** AI-augmented Workspace Search prototype – see [ASSIGNMENT3.md](ASSIGNMENT3.md) for setup, tests and evaluation.
+
 Mate AI is a MERN study assistant that lets students upload notes and use Gemini-powered tools for chat, summaries, quizzes, flashcards, search, dashboard analytics, and results history.
 
 ## Project Structure

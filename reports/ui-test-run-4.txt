@@ -1,0 +1,4 @@
+TC-15 Pass {'titles': ['Deadlocks – Lecture 7', 'CPU Scheduling', 'Virtual Memory and Paging']}
+TC-35 Pass {'chips': ['Keyword + meaning', 'Keyword + meaning', 'Keyword match'], 'legendVisible': True}
+TC-37 Pass {'savedVerdicts': ['not_related', 'confirmed_low_confidence'], 'keywordModeChips': ['Keyword match', 'Keyword match', 'Keyword match'], 'note': 'Edit is not applicable to a retrieval result; accept/reject/regenerate tested'}
+TC-36 Pass {'banner': 'Fallback mode: Meaning search is unavailable right now, so these are keyword results. You can keep working as usual.', 'cards': 3}

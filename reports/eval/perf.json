@@ -1,0 +1,41 @@
+{
+  "n": 1000,
+  "corpus": {
+    "notes": 2067,
+    "chunks": 2067
+  },
+  "smartMode": {
+    "p50": 6.872814,
+    "p95": 9.947466,
+    "p99": 13.494294,
+    "max": 20.00702,
+    "within800ms": 1
+  },
+  "keywordMode": {
+    "n": 200,
+    "p50": 0.329586,
+    "p95": 0.970472
+  },
+  "stageP50": {
+    "lexicalMs": 1,
+    "embedMs": 5,
+    "vectorMs": 2
+  },
+  "firstSearchMs": 141,
+  "concurrency": {
+    "simultaneous": 20,
+    "batches": 10,
+    "batchP50ms": 116.029436,
+    "batchMaxMs": 134.097474,
+    "lost": 0,
+    "degradedUnderLoad": 0,
+    "logLines": 1401
+  },
+  "memoryMB": {
+    "start": 83,
+    "afterModel": 322,
+    "afterData": 358,
+    "end": 475
+  },
+  "apiCost": "none: local model on the MateAI server (no per-request fee)"
+}

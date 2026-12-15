@@ -1,0 +1,6 @@
+
+/home/claude/mateai-a3/Backend/scripts/eval/evaluate-search.js
+  231:29  warning  Arrow function has a complexity of 13. Maximum allowed is 12  complexity
+
+✖ 1 problem (0 errors, 1 warning)
+

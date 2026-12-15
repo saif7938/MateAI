@@ -1,6 +1,6 @@
 // HTTP-level tests through the real Express app (app.js), real JWT middleware and routes.
 // TC-15 (API part), TC-18, TC-34, TC-36 (API part), legacy rollback switch.
-process.env.JWT_ACCESS_SECRET = 'test-only-secret';
+process.env.JWT_ACCESS_SECRET = 'test-only-secret'; // pragma: allowlist secret (fake test value / public checksum)
 process.env.NODE_ENV = 'test';
 
 const request = require('supertest');

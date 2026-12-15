@@ -10,7 +10,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const EXPECTED = '759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e';
+const EXPECTED = '759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e'; // pragma: allowlist secret (fake test value / public checksum)
 const target = path.join(__dirname, '..', 'ai-models', 'all-MiniLM-L6-v2', 'onnx', 'model.onnx');
 
 const sha = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');

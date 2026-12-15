@@ -158,7 +158,7 @@ describe('Group B/C/D – integration', () => {
   });
 
   test('TC-17 logging is complete and safe (no raw query, no secrets, no note text)', async () => {
-    process.env.GEMINI_API_KEY = 'AIzaSyFAKEKEYFORTEST1234567890';
+    process.env.GEMINI_API_KEY = 'AIzaSyFAKEKEYFORTEST1234567890'; // pragma: allowlist secret (fake test value / public checksum)
     const deps = await buildTestDeps();
     await search(deps, 'deadlock razi@example.com');
     const line = JSON.stringify(deps.sink.at(-1));
@@ -293,7 +293,7 @@ describe('Group E – failure injection', () => {
   });
 
   test('TC-25 invalid credentials -> handled, fallback used, key not in logs', async () => {
-    process.env.GEMINI_API_KEY = 'AIzaWRONGKEY0000000000000000';
+    process.env.GEMINI_API_KEY = 'AIzaWRONGKEY0000000000000000'; // pragma: allowlist secret (fake test value / public checksum)
     const deps = await buildTestDeps({
       provider: new MockEmbeddingAdapter({ behaviour: 'auth' }),
       indexWith: new MockEmbeddingAdapter()
