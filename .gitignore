@@ -38,3 +38,4 @@ npm-debug.log*
 eval-data/*.json
 reports/eval/*-per-query.csv
 reports/eval/sweep/*-results.json
+eval-data/cache/
